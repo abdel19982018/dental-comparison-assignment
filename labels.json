@@ -1,0 +1,169 @@
+{
+ "maxillary_first_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "1.13712m -1.56464m -2.42963m",
+   "normal": "0.95034m 0.28369m -0.12792m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "1.14387m -1.73452m -2.42964m",
+   "normal": "0.92822m -0.36078m 0.09077m"
+  },
+  {
+   "name": "Palatal root",
+   "position": "1.11798m -2.02564m -2.57806m",
+   "normal": "0.96000m -0.13024m 0.24788m"
+  },
+  {
+   "name": "Buccal roots",
+   "position": "1.15343m -2.02115m -2.36979m",
+   "normal": "0.92535m 0.16381m 0.34190m"
+  }
+ ],
+ "maxillary_second_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "2.81777m -3.75019m -4.27690m",
+   "normal": "0.91995m 0.37719m 0.10687m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "2.84350m -4.14533m -4.27693m",
+   "normal": "0.93415m -0.35483m 0.03819m"
+  },
+  {
+   "name": "Three roots (MB, DB, palatal)",
+   "position": "2.74050m -4.57647m -4.27683m",
+   "normal": "0.64607m -0.07717m -0.75937m"
+  }
+ ],
+ "maxillary_third_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "3.30204m -4.34391m -2.09877m",
+   "normal": "0.93856m 0.22989m 0.25741m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "3.26658m -4.72338m -2.09874m",
+   "normal": "0.90904m -0.40812m -0.08415m"
+  },
+  {
+   "name": "Roots (often fused)",
+   "position": "3.15055m -5.13891m -2.09863m",
+   "normal": "0.34416m -0.01949m 0.93871m"
+  }
+ ],
+ "mandibular_first_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "0.49471m 3.85047m 4.78784m",
+   "normal": "-0.94064m 0.04875m -0.33589m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "0.58840m 3.45192m 4.78776m",
+   "normal": "-0.79591m -0.56336m -0.22170m"
+  },
+  {
+   "name": "Two roots (mesial and distal)",
+   "position": "0.69718m 2.94432m 4.78766m",
+   "normal": "-0.89363m -0.31896m -0.31573m"
+  }
+ ],
+ "mandibular_second_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "2.71577m 3.41856m 3.77434m",
+   "normal": "0.75334m 0.53710m 0.37948m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "2.80805m 3.03363m 3.77426m",
+   "normal": "0.98370m -0.15100m 0.09763m"
+  },
+  {
+   "name": "Furcation",
+   "position": "2.53162m 2.52786m 3.65938m",
+   "normal": "0.47809m -0.80033m 0.36180m"
+  },
+  {
+   "name": "Root (one of two)",
+   "position": "2.54570m 2.32896m 3.84330m",
+   "normal": "0.96816m -0.21683m -0.12507m"
+  },
+  {
+   "name": "Root (one of two)",
+   "position": "2.56107m 2.33085m 3.47756m",
+   "normal": "0.90802m -0.25624m 0.33142m"
+  }
+ ],
+ "mandibular_third_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "2.55263m 3.95412m 2.34348m",
+   "normal": "0.90321m 0.41694m 0.10182m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "2.54217m 3.59033m 2.34349m",
+   "normal": "0.98813m -0.14185m 0.05891m"
+  },
+  {
+   "name": "Roots (often fused)",
+   "position": "2.48147m 3.16915m 2.34354m",
+   "normal": "0.77354m -0.22670m 0.59181m"
+  }
+ ],
+ "maxillary_first_molar_with_cusp_of_carabelli.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "0.95195m 1.98469m -0.50489m",
+   "normal": "0.98634m -0.04016m -0.15974m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "0.91994m 1.81859m -0.50486m",
+   "normal": "0.94155m -0.33314m 0.04998m"
+  },
+  {
+   "name": "Palatal root",
+   "position": "0.83855m 1.50347m -0.63623m",
+   "normal": "0.92235m -0.38323m -0.04892m"
+  },
+  {
+   "name": "Buccal roots",
+   "position": "0.91945m 1.51301m -0.37977m",
+   "normal": "0.99745m 0.00185m 0.07133m"
+  },
+  {
+   "name": "Cusp of Carabelli",
+   "position": "0.88355m 1.95210m -0.72721m",
+   "normal": "0.62606m 0.00335m -0.77977m",
+   "side": "left"
+  }
+ ],
+ "maxillary_first_molar_with_two_root_canals.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "3.62250m 7.48927m -1.87082m",
+   "normal": "0.98947m -0.05178m -0.13518m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "3.48183m 6.83400m -1.87069m",
+   "normal": "0.93998m -0.33896m 0.03924m"
+  },
+  {
+   "name": "Root canals",
+   "position": "3.41822m 6.22221m -1.87063m",
+   "normal": "0.97787m -0.02602m -0.20759m"
+  },
+  {
+   "name": "Pulp chamber",
+   "position": "3.43480m 6.60129m -1.87065m",
+   "normal": "0.99664m -0.07236m -0.03849m"
+  }
+ ]
+}

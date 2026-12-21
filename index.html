@@ -1,309 +1,472 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Permanent Molar Comparison</title>
-
-<script type="module"
-src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-</script>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <style>
-body{
-background:linear-gradient(180deg,#020617,#000000);
-font-family:'Segoe UI', Arial, sans-serif;
-color:white;
-text-align:center;
-margin:0;
-padding:20px;
-}
-
-.corner{
-position:fixed;
-top:15px;
-right:20px;
-text-align:right;
-font-size:14px;
-color:#9ca3af;
-}
-
-h1{
-margin-top:20px;
-font-size:36px;
-color:#f3f4f6;
-}
-
-.subtitle{
-color:#9ca3af;
-font-style:italic;
-margin-bottom:30px;
-font-size:18px;
-}
-
-.container{
-display:flex;
-justify-content:center;
-gap:50px;
-flex-wrap:wrap;
-}
-
-.viewer{
-width:420px;
-margin-bottom:30px;
-}
-
-.model-wrapper{
-width:420px;
-height:420px;
-border-radius:15px;
-overflow:hidden;
-box-shadow:0 4px 25px rgba(0,0,0,0.6);
-background:rgba(31,41,55,0.9);
-}
-
-.upright model-viewer{
-transform:rotateX(180deg);
-}
-
-model-viewer{
-width:100%;
-height:100%;
-background:transparent;
-}
-
-select{
-width:340px;
-padding:12px;
-margin-bottom:15px;
-font-size:16px;
-border-radius:8px;
-border:none;
-background:#1f2937;
-color:white;
-}
-
-.info{
-margin-top:15px;
-background:rgba(31,41,55,0.9);
-padding:20px;
-border-radius:12px;
-min-height:220px;
-text-align:left;
-}
-
-.collapsible{
-background-color:#111827;
-color:white;
-cursor:pointer;
-padding:10px;
-width:100%;
-border:none;
-text-align:left;
-font-size:15px;
-border-radius:6px;
-margin-top:8px;
-font-weight:bold;
-}
-
-.content{
-max-height:0;
-overflow:hidden;
-padding:0 15px;
-background-color:#1f2937;
-border-radius:6px;
-transition:max-height 0.35s ease;
-}
-
-.chronology{color:#3b82f6;}
-.general{color:#a78bfa;}
-.cusps{color:#f59e0b;}
-.elevations{color:#10b981;}
-.contact{color:#f472b6;}
-.clinical{color:#ef4444;}
+:root{color-scheme:dark;--bg:#04050a;--card:rgba(255,255,255,.028);--card2:rgba(255,255,255,.055);--line:rgba(255,255,255,.075);--ink:#f1f2f7;--mute:#8a90a2;--acc:#b49cff;--acc2:#7357ff;--ok:#3ee0a1;--bad:#ff7a7a;--fire:#ff9f43;--gold:#ffd166;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.aurora{position:fixed;inset:-20% -10% auto;height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 25% 40%,rgba(115,87,255,.22),transparent 70%),radial-gradient(35% 45% at 75% 30%,rgba(62,224,161,.08),transparent 70%);filter:blur(40px);animation:drift 18s ease-in-out infinite alternate}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 18px 70px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.eyebrow{color:var(--acc);font-weight:700;font-size:13px;margin-bottom:6px}
+h1{margin:0;font-size:clamp(30px,5.4vw,46px);line-height:1.04;font-weight:800;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#b9bccb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{color:var(--mute);font-size:13px;text-align:right;line-height:1.45}
+.who b{color:var(--ink);font-weight:700}
+.tabs{position:relative;display:inline-flex;background:var(--card2);border:1px solid var(--line);padding:4px;border-radius:16px;margin-bottom:24px}
+.tabs button{position:relative;z-index:1;background:none;border:0;color:var(--mute);font:700 15px Manrope,sans-serif;padding:10px 24px;border-radius:12px;cursor:pointer;min-height:44px;transition:color .3s}
+.tabs button[aria-selected=true]{color:#fff}
+.tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:12px;background:linear-gradient(135deg,rgba(115,87,255,.55),rgba(180,156,255,.35));box-shadow:0 6px 24px -6px rgba(115,87,255,.6);transition:transform .5s var(--ease),width .5s var(--ease)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{position:relative;background:var(--card);border-radius:24px;padding:16px;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 40%,rgba(180,156,255,.12));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:0 0 8px 4px}
+.dd{position:relative;margin-bottom:12px;z-index:5}
+.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:700 15px Manrope,sans-serif;cursor:pointer;min-height:48px;transition:border-color .25s,background .25s}
+.dd-btn:hover,.dd.open .dd-btn{border-color:rgba(180,156,255,.5);background:rgba(180,156,255,.08)}
+.dd-btn svg{flex:none;transition:transform .35s var(--ease)}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;left:0;right:0;top:calc(100% + 8px);background:rgba(16,17,26,.96);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 24px 60px -12px rgba(0,0,0,.7);opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top center;pointer-events:none;transition:opacity .22s var(--ease),transform .32s var(--ease);max-height:min(380px,60vh);overflow:auto}
+.dd.open .dd-menu{opacity:1;transform:none;pointer-events:auto}
+.dd-group{font-size:11.5px;font-weight:700;color:var(--mute);padding:10px 10px 4px}
+.dd-opt{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--ink);font:600 14.5px Manrope,sans-serif;text-align:left;padding:10px;border-radius:10px;cursor:pointer;min-height:42px}
+.dd-opt:hover,.dd-opt:focus{background:rgba(180,156,255,.12);outline:none}
+.dd-opt[aria-selected=true]{color:var(--acc)}
+.dd-opt .tick{opacity:0;transition:opacity .2s}
+.dd-opt[aria-selected=true] .tick{opacity:1}
+.stage{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:radial-gradient(55% 50% at 50% 42%,rgba(180,156,255,.10),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0))}
+.stage::after{content:"";position:absolute;left:22%;right:22%;bottom:7%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:0;pointer-events:none}
+model-viewer{position:relative;z-index:1;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent;transition:opacity .5s var(--ease),transform .7s var(--spring),filter .5s}
+model-viewer.swapping{opacity:0;transform:scale(.86) translateY(14px);filter:blur(6px)}
+.loadbar{position:absolute;left:0;top:0;height:2px;width:0;z-index:3;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .25s,opacity .6s}
+.stage-tools{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:flex-end;z-index:2;pointer-events:none}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(10,11,18,.72);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:700 12px Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:all .25s}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--mute);transition:background .25s,box-shadow .25s}
+.chip.on i{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.hotspot{display:block;width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:var(--acc);padding:0;cursor:pointer;position:relative;box-shadow:0 0 0 0 rgba(180,156,255,.5);animation:ping 2.4s infinite;transition:opacity .3s}
+.hotspot:not([data-visible]){opacity:.12}
+.hotspot span{position:absolute;left:15px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;background:rgba(10,11,18,.88);color:#fff;font:700 11.5px Manrope,sans-serif;padding:4px 9px;border-radius:8px;border:1px solid rgba(180,156,255,.3);pointer-events:none;opacity:0;transition:opacity .3s,transform .35s var(--ease)}
+.hotspot.left span{left:auto;right:15px;transform:translate(6px,-50%)}
+.show-labels .hotspot[data-visible] span,.hotspot:hover span,.hotspot:focus span{opacity:1;transform:translate(0,-50%)}
+.no-labels .hotspot{opacity:0!important;pointer-events:none;animation:none}
+.secs{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.secs button{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:700 12.5px Manrope,sans-serif;cursor:pointer;min-height:36px;transition:all .3s var(--ease)}
+.secs button:hover{color:var(--ink)}
+.secs button[aria-pressed=true]{color:#0b0b12;background:var(--c);border-color:transparent;box-shadow:0 6px 20px -8px var(--c)}
+.sectext{min-height:118px;padding:4px 4px 6px;color:#d9dbe5;animation:textIn .45s var(--ease)}
+.diff{margin-top:20px;padding:22px}
+.diff h2{margin:0;font-size:21px;letter-spacing:-.01em}.diff .note{color:var(--mute);font-size:14px;margin:4px 0 16px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid transparent;animation:rowIn .55s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+.row.differs{background:rgba(255,209,102,.05);border-color:rgba(255,209,102,.14)}
+.row b{font-size:13px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:8px}
+.row.differs b{color:var(--gold)}
+.row.differs b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.row span{font-size:14.5px}
+.row.head{background:none;padding-top:0;padding-bottom:4px;animation:none}
+.row.head span{font-weight:800;font-size:14px}
+.quiz{max-width:580px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{position:relative;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.stat .k{font-size:11.5px;color:var(--mute);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;line-height:1.1;display:block}
+.ring{flex:none;width:40px;height:40px}
+.ring circle{fill:none;stroke-width:4}
+.ring .bgc{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:var(--ok);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .8s var(--ease)}
+.ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);transition:background .4s,box-shadow .4s,transform .4s var(--spring)}
+.ico svg{width:20px;height:20px;fill:var(--mute);transition:fill .4s}
+.stat.hot .ico{background:rgba(255,159,67,.16);box-shadow:0 0 24px -4px rgba(255,159,67,.6)}
+.stat.hot .ico svg{fill:var(--fire);animation:flicker 1.2s infinite}
+.stat.gold .ico{background:rgba(255,209,102,.14)}.stat.gold .ico svg{fill:var(--gold)}
+.pop{animation:pop .5s var(--spring)}
+.qcard{padding:12px}
+.qtext{font-size:22px;font-weight:800;margin:20px 4px 14px;text-wrap:balance;text-align:center;letter-spacing:-.01em;animation:textIn .45s var(--ease)}
+.opts{display:grid;gap:10px}
+.opts button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:700 16px Manrope,sans-serif;text-align:left;cursor:pointer;min-height:54px;transition:border-color .25s,background .25s,transform .25s var(--ease);animation:rowIn .5s var(--ease) both;animation-delay:calc(var(--i)*70ms)}
+.opts button:hover:not(:disabled){border-color:rgba(180,156,255,.55);transform:translateY(-2px)}
+.opts button:disabled{cursor:default}
+.opts button .mark{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;opacity:0;transform:scale(.4);transition:all .4s var(--spring)}
+.opts button.right{border-color:var(--ok);background:rgba(62,224,161,.12);box-shadow:0 0 0 4px rgba(62,224,161,.08)}
+.opts button.right .mark{opacity:1;transform:scale(1);background:var(--ok);color:#04110b}
+.opts button.wrong{border-color:var(--bad);background:rgba(255,122,122,.1);animation:shake .4s}
+.opts button.wrong .mark{opacity:1;transform:scale(1);background:var(--bad);color:#1a0505}
+.opts button.dim{opacity:.45}
+.explain{color:var(--mute);margin-top:14px;font-size:15px;text-align:center;animation:textIn .5s var(--ease)}
+.next{display:flex;align-items:center;gap:8px;margin:18px auto 0;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border:0;border-radius:14px;padding:13px 24px;font:800 16px Manrope,sans-serif;cursor:pointer;min-height:50px;box-shadow:0 10px 30px -10px rgba(115,87,255,.8);animation:rowIn .45s var(--ease)}
+.next svg{transition:transform .3s var(--ease)}.next:hover svg{transform:translateX(4px)}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-140%);z-index:50;display:flex;align-items:center;gap:10px;background:rgba(20,14,8,.92);border:1px solid rgba(255,159,67,.5);color:#fff;font:800 15px Manrope,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 14px 40px -10px rgba(255,159,67,.6);transition:transform .6s var(--spring)}
+.toast.show{transform:translate(-50%,0)}
+.toast svg{width:20px;height:20px;fill:var(--fire)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+.editbar{background:rgba(115,87,255,.1);border:1px solid rgba(180,156,255,.4);border-radius:16px;padding:14px;margin-bottom:18px;font-size:14px}
+.editbar input{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px;width:min(260px,100%);margin:8px 6px 4px 0}
+.editbar button{background:var(--acc);color:#111;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+.editbar ul{margin:8px 0;padding-left:18px}.editbar li button{padding:2px 8px;font-size:12px;background:#fca5a5}
+.editbar textarea{width:100%;height:140px;margin-top:8px;font:12px monospace;border-radius:8px;background:#0b0d14;color:var(--ink)}
+footer{color:var(--mute);font-size:13px;margin-top:44px;text-align:center}
+[hidden]{display:none!important}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.reveal{animation:rise .8s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes textIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(180,156,255,.55)}70%{box-shadow:0 0 0 9px rgba(180,156,255,0)}100%{box-shadow:0 0 0 0 rgba(180,156,255,0)}}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(-4deg)}}
+@keyframes drift{from{transform:translate3d(-3%,0,0)}to{transform:translate3d(3%,4%,0)}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.who{text-align:left}.row{grid-template-columns:1fr 1fr}.row b{grid-column:1/-1}.row.head b{display:none}.stat{flex-direction:column;align-items:flex-start;gap:6px}.stat .v{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
+<div class="aurora"></div>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.3-4 2.5-5 .2 1.8 1 3 2.2 3.4C11 9 12.5 6 12 2z"/></svg><span id="toastText"></span></div>
+<div class="wrap">
+<header class="reveal">
+<div><div class="eyebrow">Dental anatomy · Permanent molars</div><h1>Permanent Molar Comparison</h1></div>
+<div class="who"><b>Abdelrahman Khaled</b><br>265187</div>
+</header>
 
-<div class="corner">
-Abdelrahman Khaled<br>
-265187
+<div class="tabs reveal" role="tablist" style="animation-delay:.06s"><span class="pill" id="pill"></span>
+<button role="tab" aria-selected="true" data-tab="compare">Compare</button>
+<button role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
 </div>
 
-<h1>Permanent Molar Comparison</h1>
-<div class="subtitle">Interactive 3D Dental Comparison Tool</div>
-
-<div class="container">
-
-<div class="viewer">
-<select onchange="loadTooth(this.value,'viewerA','infoA')">
-<option>Select Tooth A</option>
-<option value="maxillary_first_molar.glb">Maxillary First Molar</option>
-<option value="maxillary_second_molar.glb">Maxillary Second Molar</option>
-<option value="maxillary_third_molar.glb">Maxillary Third Molar</option>
-<option value="mandibular_first_molar.glb">Mandibular First Molar</option>
-<option value="mandibular_second_molar.glb">Mandibular Second Molar</option>
-<option value="mandibular_third_molar.glb">Mandibular Third Molar</option>
-<option value="maxillary_first_molar_with_cusp_of_carabelli.glb">Maxillary First Molar (Carabelli)</option>
-<option value="maxillary_first_molar_with_two_root_canals.glb">Maxillary First Molar (Two Root Canals)</option>
-</select>
-<div id="wrapperA" class="model-wrapper">
-<model-viewer id="viewerA" camera-controls auto-rotate></model-viewer>
-</div>
-<div id="infoA" class="info">Select a molar</div>
+<div id="editbar" class="editbar" hidden>
+<strong>Label editor</strong> (only visible with #edit in the address). Pick a tooth on the left, type a label, then click the spot on the model.<br>
+<input id="labelName" placeholder="e.g. Mesiobuccal cusp">
+<button id="copyLabels">Show labels.json</button>
+<ul id="labelList"></ul>
+<textarea id="labelsOut" hidden></textarea>
 </div>
 
-<div class="viewer">
-<select onchange="loadTooth(this.value,'viewerB','infoB')">
-<option>Select Tooth B</option>
-<option value="maxillary_first_molar.glb">Maxillary First Molar</option>
-<option value="maxillary_second_molar.glb">Maxillary Second Molar</option>
-<option value="maxillary_third_molar.glb">Maxillary Third Molar</option>
-<option value="mandibular_first_molar.glb">Mandibular First Molar</option>
-<option value="mandibular_second_molar.glb">Mandibular Second Molar</option>
-<option value="mandibular_third_molar.glb">Mandibular Third Molar</option>
-<option value="maxillary_first_molar_with_cusp_of_carabelli.glb">Maxillary First Molar (Carabelli)</option>
-<option value="maxillary_first_molar_with_two_root_canals.glb">Maxillary First Molar (Two Root Canals)</option>
-</select>
-<div id="wrapperB" class="model-wrapper">
-<model-viewer id="viewerB" camera-controls auto-rotate></model-viewer>
+<section id="compare">
+<div class="grid">
+<div class="card reveal" style="animation-delay:.12s">
+<span class="label">Tooth A</span>
+<div class="dd" id="ddA"></div>
+<div class="stage show-labels" id="stageA"><div class="loadbar" id="barA"></div><model-viewer id="viewerA" camera-controls auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="0" exposure="1.08" interpolation-decay="120"></model-viewer>
+<div class="stage-tools"><button class="chip on" data-stage="stageA"><i></i><span>Labels</span></button></div></div>
+<div id="infoA"></div>
 </div>
-<div id="infoB" class="info">Select a molar</div>
+<div class="card reveal" style="animation-delay:.2s">
+<span class="label">Tooth B</span>
+<div class="dd" id="ddB"></div>
+<div class="stage show-labels" id="stageB"><div class="loadbar" id="barB"></div><model-viewer id="viewerB" camera-controls auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="0" exposure="1.08" interpolation-decay="120"></model-viewer>
+<div class="stage-tools"><button class="chip on" data-stage="stageB"><i></i><span>Labels</span></button></div></div>
+<div id="infoB"></div>
 </div>
+</div>
+<div class="card diff reveal" id="diff" style="animation-delay:.28s"></div>
+</section>
 
+<section id="quiz" class="quiz" hidden>
+<div class="stats">
+<div class="stat" id="sAcc"><svg class="ring" viewBox="0 0 40 40"><circle class="bgc" cx="20" cy="20" r="16"/><circle class="fg" id="ringFg" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg><div><span class="k">Score</span><span class="v" id="qScoreTxt">0/0</span></div></div>
+<div class="stat" id="sStreak"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.3-4 2.5-5 .2 1.8 1 3 2.2 3.4C11 9 12.5 6 12 2z"/></svg></div><div><span class="k">Streak</span><span class="v" id="qStreak">0</span></div></div>
+<div class="stat" id="sBest"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V5h3V3zm-1 4v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 7 8V7H6zm11 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 18 8V7h-1z"/></svg></div><div><span class="k">Best</span><span class="v" id="qBest">0</span></div></div>
+</div>
+<div class="card qcard"><div class="stage"><div class="loadbar" id="barQ"></div><model-viewer id="viewerQ" camera-controls auto-rotate rotation-per-second="20deg" interaction-prompt="none" shadow-intensity="0" exposure="1.08" interpolation-decay="120"></model-viewer></div></div>
+<div class="qtext" id="qText"></div>
+<div class="opts" id="qOpts"></div>
+<div class="explain" id="qExplain"></div>
+<button class="next" id="qNext" hidden>Next question <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</section>
+
+<footer>Drag to rotate · scroll or pinch to zoom · hover or tap a dot to see its name</footer>
 </div>
 
 <script>
-
-const upsideDown=[
-"maxillary_first_molar.glb",
-"maxillary_second_molar.glb",
-"maxillary_third_molar.glb",
-"maxillary_first_molar_with_cusp_of_carabelli.glb",
-"maxillary_first_molar_with_two_root_canals.glb"
+{
+const GOATCOUNTER = ''; // your GoatCounter code, e.g. 'molars' for https://molars.goatcounter.com
+const TEETH = [
+{file:"maxillary_first_molar.glb",name:"Maxillary First Molar",upper:true,quiz:true},
+{file:"maxillary_second_molar.glb",name:"Maxillary Second Molar",upper:true,quiz:true},
+{file:"maxillary_third_molar.glb",name:"Maxillary Third Molar",upper:true,quiz:true},
+{file:"mandibular_first_molar.glb",name:"Mandibular First Molar",upper:false,quiz:true},
+{file:"mandibular_second_molar.glb",name:"Mandibular Second Molar",upper:false,quiz:true},
+{file:"mandibular_third_molar.glb",name:"Mandibular Third Molar",upper:false,quiz:true},
+{file:"maxillary_first_molar_with_cusp_of_carabelli.glb",name:"Maxillary First Molar (Carabelli)",upper:true,quiz:true},
+{file:"maxillary_first_molar_with_two_root_canals.glb",name:"Maxillary First Molar (Two Root Canals)",upper:true,quiz:false}
 ];
 
-
 const toothInfo={
-
-/* MAXILLARY FIRST MOLAR */
 "maxillary_first_molar.glb":{
 "General Features":"Largest maxillary molar. Crown outline rhomboidal. Three roots: mesio buccal root, disto buccal root, and palatal root. Roots widely divergent providing strong anchorage.",
 "Chronology":"Calcification begins at 4 months in utero. Eruption occurs at 6 to 7 years. Root completion at 9 to 10 years.",
 "Cusps":"Four major cusps: mesio buccal cusp, disto buccal cusp, mesio lingual cusp, and disto lingual cusp. The mesio lingual cusp is the largest and tallest.",
 "Elevations & Depressions":"Prominent oblique ridge connecting mesio lingual cusp to disto buccal cusp. Central fossa, distal fossa, and triangular fossae present. Central developmental groove, buccal groove, and disto lingual groove visible.",
-"Contact Areas":"Mesial contact located at the junction of occlusal and middle third. Distal contact located in the middle third and slightly more cervical than mesial contact."
-},
-
-/* MAXILLARY SECOND MOLAR */
+"Contact Areas":"Mesial contact located at the junction of occlusal and middle third. Distal contact located in the middle third and slightly more cervical than mesial contact."},
 "maxillary_second_molar.glb":{
 "General Features":"Smaller than maxillary first molar. Crown outline rhomboidal or heart shaped due to reduction of disto lingual portion. Three roots present but less divergent and closer together.",
 "Chronology":"Eruption occurs at 12 to 13 years. Root completion at 14 to 16 years.",
 "Cusps":"Four cusps: mesio buccal cusp, disto buccal cusp, mesio lingual cusp, and disto lingual cusp. The disto lingual cusp is commonly reduced in size.",
 "Elevations & Depressions":"Oblique ridge present but less prominent than first molar. Central fossa and distal fossa present. Shorter central developmental groove.",
-"Contact Areas":"Mesial contact located in the middle third. Distal contact also located in the middle third and positioned slightly more cervical."
-},
-
-/* MAXILLARY THIRD MOLAR */
+"Contact Areas":"Mesial contact located in the middle third. Distal contact also located in the middle third and positioned slightly more cervical."},
 "maxillary_third_molar.glb":{
 "General Features":"Most variable tooth in the oral cavity in crown shape, cusp number, and root morphology. Roots commonly fused and may be curved distally.",
 "Chronology":"Eruption occurs between 17 and 21 years. Root completion between 18 and 25 years.",
 "Cusps":"Commonly three cusps: mesio buccal cusp, disto buccal cusp, and mesio lingual cusp. A disto lingual cusp may be absent.",
 "Elevations & Depressions":"Irregular occlusal anatomy. Central fossa shallow. Developmental grooves wrinkled and inconsistent.",
-"Contact Areas":"Mesial contact located in middle third. Distal contact often small or poorly defined due to anatomical variation."
-},
-
-/* MANDIBULAR FIRST MOLAR */
+"Contact Areas":"Mesial contact located in middle third. Distal contact often small or poorly defined due to anatomical variation."},
 "mandibular_first_molar.glb":{
 "General Features":"Largest mandibular molar. Crown outline pentagonal. Two roots: mesial root and distal root. Mesial root broader bucco lingually.",
 "Chronology":"Eruption occurs at 6 to 7 years. Root completion at 9 to 10 years.",
 "Cusps":"Five cusps: mesio buccal cusp, disto buccal cusp, distal cusp, mesio lingual cusp, and disto lingual cusp.",
 "Elevations & Depressions":"Y shaped groove pattern formed by central groove, mesiobuccal groove, and distobuccal groove. Central fossa and two triangular fossae present.",
-"Contact Areas":"Mesial contact located at junction of occlusal and middle third. Distal contact located in middle third."
-},
-
-/* MANDIBULAR SECOND MOLAR */
+"Contact Areas":"Mesial contact located at junction of occlusal and middle third. Distal contact located in middle third."},
 "mandibular_second_molar.glb":{
 "General Features":"Crown outline rectangular. Two roots present, less divergent than first molar.",
 "Chronology":"Eruption occurs at 11 to 13 years. Root completion at 14 to 15 years.",
 "Cusps":"Four cusps: mesio buccal cusp, disto buccal cusp, mesio lingual cusp, and disto lingual cusp. Cusps nearly equal in size.",
 "Elevations & Depressions":"Cross shaped groove pattern formed by central groove and buccal and lingual grooves. Central fossa present.",
-"Contact Areas":"Mesial and distal contacts located in middle third of crown."
-},
-
-/* MANDIBULAR THIRD MOLAR */
+"Contact Areas":"Mesial and distal contacts located in middle third of crown."},
 "mandibular_third_molar.glb":{
 "General Features":"Most variable tooth in the oral cavity in both crown form and root morphology. Roots often fused and irregular.",
 "Chronology":"Eruption occurs between 17 and 21 years. Root completion between 18 and 25 years.",
 "Cusps":"Usually four or five cusps including mesio buccal cusp, disto buccal cusp, distal cusp, mesio lingual cusp, and disto lingual cusp depending on variation.",
 "Elevations & Depressions":"Irregular occlusal surface with wrinkled grooves and shallow fossae.",
-"Contact Areas":"Contact areas variable and often reduced in size."
-},
-
-/* MAXILLARY FIRST MOLAR WITH CUSP OF CARABELLI */
+"Contact Areas":"Contact areas variable and often reduced in size."},
 "maxillary_first_molar_with_cusp_of_carabelli.glb":{
 "General Features":"Maxillary first molar with additional anatomical variation on mesio lingual cusp. Crown outline rhomboidal. Three roots: mesio buccal root, disto buccal root, and palatal root.",
 "Chronology":"Calcification begins at 4 months in utero. Eruption at 6 to 7 years. Root completion at 9 to 10 years.",
 "Cusps":"Five cusps: mesio buccal cusp, disto buccal cusp, mesio lingual cusp, disto lingual cusp, and cusp of Carabelli located on lingual surface of mesio lingual cusp.",
 "Elevations & Depressions":"Oblique ridge connects mesio lingual cusp and disto buccal cusp. Developmental groove may extend from cusp of Carabelli toward lingual surface.",
 "Contact Areas":"Mesial contact at junction of occlusal and middle third. Distal contact located in middle third slightly more cervical.",
-"Clinical Significance":"The groove associated with cusp of Carabelli may predispose to plaque retention and dental caries. It is important in restorative dentistry for accurate crown morphology reproduction."
-},
-
-/* MAXILLARY FIRST MOLAR WITH TWO ROOT CANALS */
+"Clinical Significance":"The groove associated with cusp of Carabelli may predispose to plaque retention and dental caries. It is important in restorative dentistry for accurate crown morphology reproduction."},
 "maxillary_first_molar_with_two_root_canals.glb":{
 "General Features":"Maxillary first molar with common variation of two canals within mesio buccal root. Three roots present: mesio buccal root, disto buccal root, and palatal root.",
 "Chronology":"Calcification begins at 4 months in utero. Eruption at 6 to 7 years. Root completion at 9 to 10 years.",
 "Cusps":"Four major cusps: mesio buccal cusp, disto buccal cusp, mesio lingual cusp, and disto lingual cusp.",
 "Elevations & Depressions":"Prominent oblique ridge. Central fossa and distal fossa present. Central developmental groove well defined.",
 "Contact Areas":"Mesial contact at junction of occlusal and middle third. Distal contact located in middle third slightly more cervical.",
-"Clinical Significance":"Presence of second canal in mesio buccal root is highly significant in endodontic treatment. Failure to detect and treat this canal is a common cause of root canal therapy failure."
-}
+"Clinical Significance":"Presence of second canal in mesio buccal root is highly significant in endodontic treatment. Failure to detect and treat this canal is a common cause of root canal therapy failure."}
+};
 
+const ROWS=[["arch","Arch"],["outline","Crown outline"],["cusps","Cusps"],["roots","Roots"],["grooves","Groove pattern"],["oblique","Oblique ridge"],["erupt","Eruption"],["rootc","Root completion"]];
+const FACTS={
+"maxillary_first_molar.glb":{arch:"Maxillary",outline:"Rhomboidal",cusps:"4 (mesio lingual largest)",roots:"3: MB, DB, palatal, widely divergent",grooves:"Central, buccal and disto lingual grooves",oblique:"Prominent",erupt:"6–7 years",rootc:"9–10 years"},
+"maxillary_second_molar.glb":{arch:"Maxillary",outline:"Rhomboidal or heart shaped",cusps:"4 (disto lingual reduced)",roots:"3, less divergent, closer together",grooves:"Shorter central groove",oblique:"Present, less prominent",erupt:"12–13 years",rootc:"14–16 years"},
+"maxillary_third_molar.glb":{arch:"Maxillary",outline:"Variable",cusps:"Commonly 3 (disto lingual may be absent)",roots:"Commonly fused, may curve distally",grooves:"Irregular, wrinkled",oblique:"Irregular anatomy",erupt:"17–21 years",rootc:"18–25 years"},
+"mandibular_first_molar.glb":{arch:"Mandibular",outline:"Pentagonal",cusps:"5 (includes distal cusp)",roots:"2: mesial and distal",grooves:"Y shaped",oblique:"Absent",erupt:"6–7 years",rootc:"9–10 years"},
+"mandibular_second_molar.glb":{arch:"Mandibular",outline:"Rectangular",cusps:"4, nearly equal",roots:"2, less divergent",grooves:"Cross shaped",oblique:"Absent",erupt:"11–13 years",rootc:"14–15 years"},
+"mandibular_third_molar.glb":{arch:"Mandibular",outline:"Variable",cusps:"4 or 5, variable",roots:"Often fused and irregular",grooves:"Irregular, wrinkled",oblique:"Absent",erupt:"17–21 years",rootc:"18–25 years"},
+"maxillary_first_molar_with_cusp_of_carabelli.glb":{arch:"Maxillary",outline:"Rhomboidal",cusps:"5 (includes cusp of Carabelli)",roots:"3: MB, DB, palatal",grooves:"Groove may run from cusp of Carabelli",oblique:"Present",erupt:"6–7 years",rootc:"9–10 years"},
+"maxillary_first_molar_with_two_root_canals.glb":{arch:"Maxillary",outline:"Rhomboidal",cusps:"4",roots:"3 (two canals in MB root)",grooves:"Central groove well defined",oblique:"Prominent",erupt:"6–7 years",rootc:"9–10 years"}
+};
+
+const QFIELDS={
+roots:{q:"How many roots does this tooth normally have?",val:{"maxillary_first_molar.glb":"3","maxillary_second_molar.glb":"3","maxillary_third_molar.glb":"Usually fused","mandibular_first_molar.glb":"2","mandibular_second_molar.glb":"2","mandibular_third_molar.glb":"Usually fused","maxillary_first_molar_with_cusp_of_carabelli.glb":"3"},extra:["1","4"]},
+erupt:{q:"When does this tooth erupt?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.erupt])),extra:["9–10 years"]},
+outline:{q:"What is its crown outline (occlusal view)?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.outline])),extra:["Triangular"]},
+cusps:{q:"How many cusps does it usually have?",val:{"maxillary_first_molar.glb":"4","maxillary_second_molar.glb":"4","maxillary_third_molar.glb":"Commonly 3","mandibular_first_molar.glb":"5","mandibular_second_molar.glb":"4","mandibular_third_molar.glb":"4 or 5","maxillary_first_molar_with_cusp_of_carabelli.glb":"5"},extra:["2","6"]}
 };
 
 
-function loadTooth(file,viewerId,infoId){
-const wrapper=document.getElementById('wrapper'+viewerId.slice(-1));
-const mv=document.getElementById(viewerId);
-mv.src=file;
+const $=id=>document.getElementById(id);
+const byFile=f=>TEETH.find(t=>t.file===f);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SEC_COLOR={"General Features":"#b49cff","Chronology":"#6fb3ff","Cusps":"#ffd166","Elevations & Depressions":"#3ee0a1","Contact Areas":"#ff8fc8","Clinical Significance":"#ff7a7a"};
+const GROUPS=[["Maxillary",["maxillary_first_molar.glb","maxillary_second_molar.glb","maxillary_third_molar.glb"]],["Mandibular",["mandibular_first_molar.glb","mandibular_second_molar.glb","mandibular_third_molar.glb"]],["Variants",["maxillary_first_molar_with_cusp_of_carabelli.glb","maxillary_first_molar_with_two_root_canals.glb"]]];
+let LABELS={};
+const editing=location.hash==='#edit';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sel={A:'',B:''};
 
-if(upsideDown.includes(file))
-wrapper.classList.add("upright");
-else
-wrapper.classList.remove("upright");
-
-const info=toothInfo[file];
-const container=document.getElementById(infoId);
-
-let html="";
-for(const section in info){
-let cls="";
-if(section==="Chronology") cls="chronology";
-if(section==="General Features") cls="general";
-if(section==="Cusps") cls="cusps";
-if(section==="Elevations & Depressions") cls="elevations";
-if(section==="Contact Areas") cls="contact";
-if(section==="Clinical Significance") cls="clinical";
-
-html+=`<button class="collapsible ${cls}">${section}</button>
-<div class="content">${info[section]}</div>`;
+/* model loading with a guaranteed reveal */
+function reveal(mv){clearTimeout(mv._t);mv.classList.remove('swapping')}
+function setModel(mv,file,bar){
+ const t=byFile(file);
+ renderHotspots(mv,file);
+ if(mv.getAttribute('src')===file){reveal(mv);return}
+ mv.classList.add('swapping');
+ if(bar){bar.style.opacity=1;bar.style.width='8%'}
+ const token=(mv._tok=(mv._tok||0)+1);
+ setTimeout(()=>{
+  if(token!==mv._tok)return;
+  mv.setAttribute('orientation',t&&t.upper?'0deg 180deg 0deg':'0deg 0deg 0deg');
+  mv.src=file;
+  clearTimeout(mv._t);mv._t=setTimeout(()=>reveal(mv),6000);
+ },mv.getAttribute('src')?260:0);
 }
-
-container.innerHTML=html;
-
-const coll=container.querySelectorAll(".collapsible");
-coll.forEach(btn=>{
-btn.onclick=function(){
-coll.forEach(b=>{
-if(b!==this)
-b.nextElementSibling.style.maxHeight=null;
+['viewerA','viewerB','viewerQ'].forEach(id=>{
+ const mv=$(id),bar=$('bar'+id.slice(-1));
+ mv.addEventListener('progress',e=>{const p=e.detail.totalProgress;bar.style.width=Math.max(8,p*100)+'%';if(p>=1)setTimeout(()=>bar.style.opacity=0,350)});
+ mv.addEventListener('load',()=>{
+  const f=mv.getAttribute('src'),end=(f==='mandibular_first_molar.glb'?250:70);
+  mv.cameraOrbit=`${end-55}deg 95deg auto`;mv.jumpCameraToGoal();
+  requestAnimationFrame(()=>{reveal(mv);mv.cameraOrbit=`${end}deg 80deg auto`});
+ });
+ mv.addEventListener('error',()=>reveal(mv));
 });
-const content=this.nextElementSibling;
-content.style.maxHeight=content.style.maxHeight?null:content.scrollHeight+"px";
-}
-});
+
+function renderHotspots(mv,file){
+ mv.querySelectorAll('.hotspot').forEach(h=>h.remove());
+ if(mv.id==='viewerQ')return;
+ (LABELS[file]||[]).forEach((l,i)=>{
+  const b=document.createElement('button');
+  b.className='hotspot'+(l.side==='left'?' left':'');b.slot='hotspot-'+i;b.style.animationDelay=(i*0.3)+'s';
+  b.dataset.position=l.position;if(!(byFile(file)||{}).upper)b.dataset.normal=l.normal;b.dataset.visibilityAttribute='visible';
+  b.setAttribute('aria-label',l.name);
+  const s=document.createElement('span');s.textContent=l.name;b.appendChild(s);
+  mv.appendChild(b);
+ });
 }
 
+/* custom dropdown */
+const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+function buildDD(side){
+ const dd=$('dd'+side);
+ dd.innerHTML=`<button class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val">Select a molar</span>${CHEV}</button><div class="dd-menu" role="listbox" aria-label="Tooth ${side}">${GROUPS.map(([g,fs])=>`<div class="dd-group">${g}</div>`+fs.map(f=>`<button class="dd-opt" role="option" data-file="${f}" aria-selected="false"><span>${esc(byFile(f).name)}</span><span class="tick">✓</span></button>`).join('')).join('')}</div>`;
+ const btn=dd.querySelector('.dd-btn');
+ const close=()=>{dd.classList.remove('open');btn.setAttribute('aria-expanded','false')};
+ btn.onclick=e=>{e.stopPropagation();const o=!dd.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));dd.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o)(dd.querySelector('[aria-selected=true]')||dd.querySelector('.dd-opt')).focus()};
+ dd.querySelectorAll('.dd-opt').forEach(o=>o.onclick=e=>{e.stopPropagation();close();btn.focus();pick(side,o.dataset.file)});
+ dd.addEventListener('keydown',e=>{
+  const opts=[...dd.querySelectorAll('.dd-opt')],i=opts.indexOf(document.activeElement);
+  if(e.key==='Escape'){close();btn.focus()}
+  if(e.key==='ArrowDown'&&dd.classList.contains('open')){e.preventDefault();opts[Math.min(opts.length-1,i+1)].focus()}
+  if(e.key==='ArrowUp'&&dd.classList.contains('open')){e.preventDefault();opts[Math.max(0,i-1)].focus()}
+ });
+}
+document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.dd-btn').setAttribute('aria-expanded','false')}));
+
+function renderInfo(file,infoId,active){
+ const info=toothInfo[file],box=$(infoId),keys=Object.keys(info);
+ const cur=keys.includes(active)?active:keys[0];box.dataset.sec=cur;
+ box.innerHTML=`<div class="secs">${keys.map(k=>`<button aria-pressed="${k===cur}" style="--c:${SEC_COLOR[k]||'#b49cff'}" data-sec="${esc(k)}">${esc(k)}</button>`).join('')}</div><div class="sectext">${esc(info[cur])}</div>`;
+ box.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>renderInfo(file,infoId,b.dataset.sec));
+}
+
+function renderDiff(){
+ const a=sel.A,b=sel.B,d=$('diff');
+ if(!FACTS[a]||!FACTS[b]){d.innerHTML='<h2>Key differences</h2><p class="note">Pick a tooth on each side to compare them.</p>';return}
+ if(a===b){d.innerHTML='<h2>Key differences</h2><p class="note">Same tooth on both sides. Pick a different one for Tooth B.</p>';return}
+ const ra=FACTS[a],rb=FACTS[b],n=ROWS.filter(([k])=>ra[k]!==rb[k]).length;
+ d.innerHTML=`<h2>Key differences</h2><p class="note">${n} of ${ROWS.length} features differ</p><div class="rows"><div class="row head"><b></b><span>${esc(byFile(a).name)}</span><span>${esc(byFile(b).name)}</span></div>${ROWS.map(([k,l],i)=>`<div class="row ${ra[k]!==rb[k]?'differs':''}" style="--i:${i}"><b>${esc(l)}</b><span>${esc(ra[k])}</span><span>${esc(rb[k])}</span></div>`).join('')}</div>`;
+}
+
+function pick(side,file){
+ sel[side]=file;
+ const dd=$('dd'+side);dd.querySelector('.dd-val').textContent=byFile(file).name;
+ dd.querySelectorAll('.dd-opt').forEach(o=>o.setAttribute('aria-selected',o.dataset.file===file));
+ setModel($('viewer'+side),file,$('bar'+side));renderInfo(file,'info'+side,$('info'+side).dataset.sec);renderDiff();
+ if(editing&&side==='A')renderLabelList();
+}
+buildDD('A');buildDD('B');
+document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const s=$(b.dataset.stage),on=!s.classList.contains('show-labels');s.classList.toggle('show-labels',on);s.classList.toggle('no-labels',!on);b.classList.toggle('on',on)});
+
+function movePill(){const t=document.querySelector('[data-tab][aria-selected=true]'),p=$('pill');p.style.width=t.offsetWidth+'px';p.style.transform=`translateX(${t.offsetLeft-4}px)`}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));movePill();
+ ['compare','quiz'].forEach(id=>{const el=$(id);el.hidden=id!==b.dataset.tab;if(!el.hidden){el.classList.remove('reveal');void el.offsetWidth;el.classList.add('reveal')}});
+ if(b.dataset.tab==='quiz'&&!quiz.current)newQuestion();
+});
+addEventListener('resize',movePill);document.fonts&&document.fonts.ready.then(movePill);movePill();
+
+/* confetti */
+const fx=$('fx'),ctx=fx.getContext('2d');let parts=[],raf=0;
+function burst(x,y,n,colors){
+ if(reduce)return;
+ fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*6;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:3+Math.random()*4,c:colors[i%colors.length],life:1,rot:Math.random()*6})}
+ if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ parts=parts.filter(p=>p.life>0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.98;p.life-=.016;p.rot+=.2;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);ctx.restore()});
+ ctx.globalAlpha=1;
+ raf=parts.length?requestAnimationFrame(step):0;
+}
+let toastT;
+function toast(msg){$('toastText').textContent=msg;$('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+
+/* quiz */
+const quiz={score:0,total:0,streak:0,best:store.get('molarBest',0),current:null};
+function setStat(id,val){const el=$(id),v=String(val);if(el.textContent!==v){el.textContent=v;const card=el.closest('.stat');card.classList.remove('pop');void card.offsetWidth;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
+function paintStats(){
+ setStat('qScoreTxt',`${quiz.score}/${quiz.total}`);setStat('qStreak',quiz.streak);setStat('qBest',quiz.best);
+ const acc=quiz.total?quiz.score/quiz.total:0;$('ringFg').style.strokeDashoffset=100.5*(1-acc);
+ $('ringFg').style.stroke=acc>=.7||!quiz.total?'var(--ok)':acc>=.4?'var(--gold)':'var(--bad)';
+ $('sStreak').classList.toggle('hot',quiz.streak>=3);$('sBest').classList.toggle('gold',quiz.best>0);
+}
+paintStats();
+function newQuestion(){
+ const pool=TEETH.filter(t=>t.quiz);
+ let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(quiz.last&&t.file===quiz.last&&pool.length>1);quiz.last=t.file;
+ const kind=Math.random()<.5?'name':shuffle(Object.keys(QFIELDS))[0];
+ let q,answer,opts,explain;
+ if(kind==='name'){
+  q='Which tooth is this?';answer=t.name;
+  const same=shuffle(pool.filter(x=>x!==t&&x.upper===t.upper)),other=shuffle(pool.filter(x=>x!==t&&x.upper!==t.upper));
+  opts=shuffle([t.name,...[...same,...other].slice(0,3).map(x=>x.name)]);
+  explain=`It's the ${t.name}. Crown outline: ${FACTS[t.file].outline}. Cusps: ${FACTS[t.file].cusps}. Roots: ${FACTS[t.file].roots}.`;
+ }else{
+  const f=QFIELDS[kind];q=f.q;answer=f.val[t.file];
+  const others=shuffle([...new Set([...Object.values(f.val),...f.extra])].filter(v=>v!==answer)).slice(0,3);
+  opts=shuffle([answer,...others]);explain=`This is the ${t.name}. Answer: ${answer}.`;
+ }
+ quiz.current={answer,explain};
+ setModel($('viewerQ'),t.file,$('barQ'));
+ const qt=$('qText');qt.textContent=q;qt.style.animation='none';void qt.offsetWidth;qt.style.animation='';
+ $('qExplain').textContent='';$('qNext').hidden=true;
+ $('qOpts').innerHTML=opts.map((o,i)=>`<button style="--i:${i}" data-v="${esc(o)}"><span>${esc(o)}</span><span class="mark"></span></button>`).join('');
+ $('qOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>answerQ(b));
+}
+function answerQ(btn){
+ const c=quiz.current;if(c.done)return;c.done=true;
+ const ok=btn.dataset.v===c.answer;
+ quiz.total++;
+ if(ok){quiz.score++;quiz.streak++;if(quiz.streak>quiz.best){quiz.best=quiz.streak;store.set('molarBest',quiz.best)}}else quiz.streak=0;
+ $('qOpts').querySelectorAll('button').forEach(b=>{const m=b.querySelector('.mark');if(b.dataset.v===c.answer){b.classList.add('right');m.textContent='✓'}else if(b===btn){b.classList.add('wrong');m.textContent='✕'}else b.classList.add('dim');b.disabled=true});
+ $('qExplain').textContent=(ok?'Correct. ':'Not quite. ')+c.explain;
+ paintStats();
+ if(ok){const r=btn.getBoundingClientRect();burst(r.right-30,r.top+r.height/2,quiz.streak>=3?40:14,['#3ee0a1','#b49cff','#ffd166'])}
+ if(ok&&[3,5,10,15,20].includes(quiz.streak)){toast(`${quiz.streak} in a row`);burst(innerWidth/2,90,90,['#ff9f43','#ffd166','#b49cff','#3ee0a1'])}
+ $('qNext').hidden=false;$('qNext').focus({preventScroll:true});
+}
+$('qNext').onclick=newQuestion;
+
+/* label editor */
+function renderLabelList(){
+ const f=sel.A,list=LABELS[f]||[];
+ $('labelList').innerHTML=f?(list.length?list.map((l,i)=>`<li>${esc(l.name)} <button data-del="${i}">remove</button></li>`).join(''):'<li>No labels on this tooth yet.</li>'):'<li>Pick a tooth on the left first.</li>';
+ $('labelList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{LABELS[f].splice(+b.dataset.del,1);store.set('molarLabelsDraft',LABELS);renderHotspots($('viewerA'),f);renderLabelList()});
+}
+if(editing){
+ $('editbar').hidden=false;
+ const mv=$('viewerA');let down=null;mv.removeAttribute('auto-rotate');
+ mv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ mv.addEventListener('click',e=>{
+  const f=sel.A,name=$('labelName').value.trim();
+  if(!f||!name||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+  const hit=mv.positionAndNormalFromPoint(e.clientX,e.clientY);if(!hit)return;
+  const k=byFile(f).upper?-1:1;
+  const fmt=v=>`${v.x.toFixed(5)}m ${(k*v.y).toFixed(5)}m ${(k*v.z).toFixed(5)}m`;
+  (LABELS[f]=LABELS[f]||[]).push({name,position:fmt(hit.position),normal:fmt(hit.normal)});
+  store.set('molarLabelsDraft',LABELS);$('labelName').value='';renderHotspots(mv,f);renderLabelList();
+ });
+ $('copyLabels').onclick=()=>{const t=$('labelsOut');t.hidden=false;t.value=JSON.stringify(LABELS,null,1);t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}};
+}
+
+fetch('labels.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{
+ LABELS=j||{};
+ if(editing){const d=store.get('molarLabelsDraft',null);if(d)LABELS=d}
+ pick('A','maxillary_first_molar.glb');pick('B','mandibular_first_molar.glb');
+});
+if(GOATCOUNTER){const s=document.createElement('script');s.async=true;s.dataset.goatcounter=`https://${GOATCOUNTER}.goatcounter.com/count`;s.src='https://gc.zgo.at/count.js';document.body.appendChild(s)}
+}
 </script>
 </body>
 </html>
