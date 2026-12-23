@@ -302,7 +302,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 
 <script>
 {
-const GOATCOUNTER = ''; // your GoatCounter code, e.g. 'molars' for https://molars.goatcounter.com
+const GOATCOUNTER = 'abdell'; // your GoatCounter code, e.g. 'molars' for https://molars.goatcounter.com
 const TEETH = [
 {file:"maxillary_first_molar.glb",name:"Maxillary First Molar",upper:true,quiz:true},
 {file:"maxillary_second_molar.glb",name:"Maxillary Second Molar",upper:true,quiz:true},
@@ -484,6 +484,7 @@ canals:{q:"How many root canals does it usually have?",val:Object.fromEntries(Ob
 
 
 const $=id=>document.getElementById(id);
+const gc=name=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:name,title:name,event:true})}catch(e){}};
 const byFile=f=>TEETH.find(t=>t.file===f);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -627,6 +628,7 @@ function moveBar(){const t=document.querySelector('[data-tab][aria-selected=true
 function showTab(name){
  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===name));moveBar();
  ['compare','occlusion','quiz','about'].forEach(id=>{const el=$(id);el.hidden=id!==name;if(!el.hidden){el.classList.remove('reveal');void el.offsetWidth;el.classList.add('reveal')}});
+ gc('tab-'+name);
  if(name==='quiz'&&!quiz.current)newQuestion();
  if(name!=='quiz')stopTimer();
  scrollTo({top:0,behavior:'smooth'});
@@ -762,7 +764,7 @@ function spotTimeout(){
  spotEnd(`<b>Time's up.</b> That was the ${esc(spotName(spot.t))}.`);
 }
 function spotSummary(){
- stopTimer();const pts=spot.pts,max=SPOT_N*2,avg=spot.times.length?Math.round(spot.times.reduce((a,b)=>a+b,0)/spot.times.length):0;
+ stopTimer();gc('spotter-complete');const pts=spot.pts,max=SPOT_N*2,avg=spot.times.length?Math.round(spot.times.reduce((a,b)=>a+b,0)/spot.times.length):0;
  const best=store.get('molarSpotBest',0);if(pts>best)store.set('molarSpotBest',pts);
  $('qProg').textContent='Spotter complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
  const miss=spot.miss.filter(m=>m.a!=='—');
@@ -771,7 +773,7 @@ function spotSummary(){
  $('qNext').innerHTML='Start a new run <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';$('qNext').hidden=false;
 }
 function setMode(m){
- MODE=m;stopTimer();
+ MODE=m;stopTimer();if(m==='spot')gc('spotter-start');
  $('quizModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  document.querySelector('#quiz .qmeta').hidden=m==='spot';document.querySelector('#quiz .accbar').hidden=m==='spot';
  const mv=$('viewerQ');if(m==='quick'){mv.setAttribute('auto-rotate','');mv._spotOrbit=null}
@@ -825,7 +827,7 @@ function answerQ(btn){
  $('qNext').hidden=false;$('qNext').focus({preventScroll:true});
 }
 function showSummary(){
- const n=ROUND,r=quiz.rs;
+ const n=ROUND,r=quiz.rs;gc('quiz-round-complete');
  $('qProg').textContent='Round complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
  $('qSummary').innerHTML=`<div class="summary"><h3>${r} out of ${n}</h3><p class="note">${r===n?'<span class="perfect">A perfect round.</span>':r>=7?'Solid. Review the ones you missed below.':'Worth another round. Here is what to revise.'}</p>${quiz.miss.length?`<ol>${quiz.miss.map(m=>`<li>${esc(m.q)}${m.t&&!/Which (tooth|molar)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
  quiz.n=0;quiz.rs=0;quiz.miss=[];
