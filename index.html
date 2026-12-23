@@ -61,6 +61,62 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .loadbar{position:absolute;left:0;top:0;height:2px;width:0;z-index:3;background:var(--ink);transition:width .25s,opacity .5s}
 .lbl-toggle{position:absolute;right:10px;top:10px;z-index:2;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;font:500 12px Inter,sans-serif;color:var(--ink2);cursor:pointer}
 .lbl-toggle[aria-pressed=false]{color:var(--mute)}
+.topview .hotspot,.topview [slot^=hotspot]{opacity:0!important;pointer-events:none}
+.views{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:3px}
+.views button{background:none;border:0;border-radius:999px;padding:5px 11px;font:500 12px Inter,sans-serif;color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.qprog{font:italic 15px Newsreader,Georgia,serif;color:var(--mute);margin-top:18px}
+.summary{border:1px solid var(--rule);border-radius:12px;padding:22px;margin-top:22px;animation:fade .45s var(--ease)}
+.summary h3{font:500 26px Newsreader,Georgia,serif;margin:0 0 4px}
+.summary ol{padding-left:20px;margin:14px 0 0}.summary li{margin:0 0 10px;color:var(--ink2)}.summary li b{color:var(--ink);font-weight:600}
+.summary .perfect{color:var(--ok)}
+.sectext p{margin:0 0 10px}
+.chron,.num{border-collapse:collapse;width:100%;max-width:460px;font-size:14px}
+.chron th,.chron td,.num th,.num td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);font-weight:400}
+.chron th,.num th{color:var(--mute)}.chron th{width:62%}.num th{width:34%}.chron td{color:var(--ink);font-weight:500}
+.num td{font:500 18px Newsreader,Georgia,serif;color:var(--ink)}
+.pal{font-family:ui-monospace,Menlo,monospace;font-size:17px}
+.asp{margin:0}.asp dt{font:italic 500 16px Newsreader,Georgia,serif;color:var(--ink);margin-top:10px}.asp dt:first-child{margin-top:0}.asp dd{margin:2px 0 0}
+.chk{list-style:none;padding:0;margin:0 0 10px}.chk li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--rule)}
+.chk li:before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.plain{padding-left:18px;margin:0 0 10px}.plain li{margin-bottom:6px}
+.small{font-size:13px;color:var(--mute);line-height:1.55}
+.lmnote{margin:12px 0 0;border:1px solid var(--rule);border-left:3px solid var(--acc);border-radius:8px;padding:12px 14px 12px 16px;background:var(--paper);animation:fade .35s var(--ease);position:relative}
+.lmnote h4{margin:0 0 4px;font:500 18px Newsreader,Georgia,serif;color:var(--ink)}
+.lmnote p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.lmnote .x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;padding:4px}
+.show-labels .hotspot span{pointer-events:auto!important;cursor:pointer}
+.hotspot.on{background:var(--ink);box-shadow:0 0 0 1px var(--ink)}.hotspot.on span{border-color:var(--acc)}
+.lmhint{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.modes{display:inline-flex;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:3px;margin:0 0 22px}
+.modes button{background:none;border:0;border-radius:999px;padding:7px 15px;font:500 13px Inter,sans-serif;color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.timer{height:3px;background:var(--rule);border-radius:2px;margin-top:8px;overflow:hidden}.timer i{display:block;height:100%;background:var(--acc);width:100%;transition:width 1s linear}
+.timer.low i{background:var(--bad)}
+.qstep{font:500 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.occ{max-width:820px}
+.occ h1{font:400 clamp(34px,5vw,52px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.01em;margin:30px 0 12px}
+.occ h1 em{font-style:italic;color:var(--mute)}
+.occ h3{font:500 24px Newsreader,Georgia,serif;margin:34px 0 8px}
+.occ p,.occ li{color:var(--ink2)}
+.occfig{background:var(--plate);border-radius:14px;padding:16px 12px 8px;margin:18px 0 6px;max-width:600px}
+.occfig svg{width:100%;height:auto;display:block}
+.occfig .tooth{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.occfig .root{fill:var(--paper);stroke:var(--ink);stroke-width:1.4;opacity:.75}
+.occfig .tl{font:500 12px Inter,sans-serif;fill:var(--mute)}
+.occfig .groove{stroke:var(--ok);stroke-width:2.6;stroke-linecap:round}
+.occfig .cuspdot{fill:var(--acc)}
+.occfig .guide{stroke:var(--acc);stroke-width:1.4;stroke-dasharray:4 4}
+.occfig .lab{font:600 12px Inter,sans-serif}
+#lowerArch{transition:transform .9s var(--ease)}
+.occstate{font:italic 19px/1.45 Newsreader,Georgia,serif;color:var(--ink);min-height:56px;margin:10px 0 0;animation:fade .4s var(--ease)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:8px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:-1px}
+.legend i.g{border-radius:2px;width:4px;height:13px;background:var(--ok)}
+.occ ul{padding-left:20px}.occ li{margin:0 0 6px}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
+.cls div{border:1px solid var(--rule);border-radius:10px;padding:12px 14px}.cls b{display:block;font:500 17px Newsreader,Georgia,serif;color:var(--ink);margin-bottom:4px}
+@media(max-width:620px){.cls{grid-template-columns:1fr}}
 figcaption{font:italic 15px/1.45 Newsreader,Georgia,serif;color:var(--ink2);margin:10px 2px 0}
 figcaption b{font-style:normal;font-weight:600}
 .hotspot{display:block;width:9px;height:9px;border-radius:50%;border:2px solid var(--paper);background:var(--acc);padding:0;cursor:pointer;position:relative;box-shadow:0 0 0 1px var(--acc);transition:opacity .3s}
@@ -126,8 +182,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(4px)}}
-@media(max-width:780px){.intro{grid-template-columns:1fr;padding-top:30px}.plates{grid-template-columns:1fr;gap:40px}tbody th{width:30%}table{font-size:14px}.tabs{gap:18px}}
-@media(max-width:520px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tbody tr{padding:10px 0}tbody th{width:auto;padding:0 0 4px}tbody td{padding:2px 0}tbody td::before{content:attr(data-l);display:block;font:italic 13px Newsreader,Georgia,serif;color:var(--mute)}}
+@media(max-width:780px){.intro{grid-template-columns:1fr;padding-top:30px}.plates{grid-template-columns:1fr;gap:40px}#diff tbody th{width:30%}table{font-size:14px}.tabs{gap:18px}}
+@media(max-width:520px){#diff table,#diff thead,#diff tbody,#diff tr,#diff th,#diff td{display:block}#diff thead{display:none}#diff tbody tr{padding:10px 0}#diff tbody th{width:auto;padding:0 0 4px}#diff tbody td{padding:2px 0}#diff tbody td::before{content:attr(data-l);display:block;font:italic 13px Newsreader,Georgia,serif;color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -137,6 +193,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <button class="brand" data-go="compare" aria-label="Molar Atlas home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 6c3-2 6-.5 9-.5S22 4 25 6c2.5 2 2.5 7 1 11-1 3-1.5 9-3.5 9s-2.5-6-4-8c-1-1.4-2-1.4-3 0-1.5 2-2 8-4 8S8.5 20 7.5 17C6 13 4.5 8 7 6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Molar Atlas</button>
 <div class="tabs" role="tablist"><span class="bar" id="bar"></span>
 <button role="tab" aria-selected="true" data-tab="compare">Compare</button>
+<button role="tab" aria-selected="false" data-tab="occlusion">Occlusion</button>
 <button role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
 <button role="tab" aria-selected="false" data-tab="about">About</button>
 </div>
@@ -159,28 +216,59 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <div class="plates">
 <div class="plate reveal" style="animation-delay:.08s">
 <div class="plate-head"><span class="plate-no">Plate A</span><div class="dd" id="ddA"></div></div>
-<figure><div class="stage show-labels" id="stageA"><div class="loadbar" id="barA"></div><model-viewer id="viewerA" camera-controls auto-rotate auto-rotate-delay="3000" rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="0" exposure="0.92" interpolation-decay="140"></model-viewer><button class="lbl-toggle" data-stage="stageA" aria-pressed="true">Labels</button></div>
+<figure><div class="stage show-labels" id="stageA"><div class="loadbar" id="barA"></div><model-viewer id="viewerA" camera-controls auto-rotate auto-rotate-delay="3000" rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="0" exposure="0.92" interpolation-decay="140"></model-viewer><button class="lbl-toggle" data-stage="stageA" aria-pressed="true">Labels</button><div class="views" data-mv="viewerA"><button data-view="side" aria-pressed="true">Side</button><button data-view="occlusal" aria-pressed="false">Occlusal</button><button data-view="apical" aria-pressed="false">Roots</button></div></div>
 <figcaption id="capA"></figcaption></figure>
+<div id="lmA"></div>
 <div id="infoA"></div>
 </div>
 <div class="plate reveal" style="animation-delay:.16s">
 <div class="plate-head"><span class="plate-no">Plate B</span><div class="dd" id="ddB"></div></div>
-<figure><div class="stage show-labels" id="stageB"><div class="loadbar" id="barB"></div><model-viewer id="viewerB" camera-controls auto-rotate auto-rotate-delay="3000" rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="0" exposure="0.92" interpolation-decay="140"></model-viewer><button class="lbl-toggle" data-stage="stageB" aria-pressed="true">Labels</button></div>
+<figure><div class="stage show-labels" id="stageB"><div class="loadbar" id="barB"></div><model-viewer id="viewerB" camera-controls auto-rotate auto-rotate-delay="3000" rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="0" exposure="0.92" interpolation-decay="140"></model-viewer><button class="lbl-toggle" data-stage="stageB" aria-pressed="true">Labels</button><div class="views" data-mv="viewerB"><button data-view="side" aria-pressed="true">Side</button><button data-view="occlusal" aria-pressed="false">Occlusal</button><button data-view="apical" aria-pressed="false">Roots</button></div></div>
 <figcaption id="capB"></figcaption></figure>
+<div id="lmB"></div>
 <div id="infoB"></div>
 </div>
 </div>
 <section class="block" id="diff"></section>
 </section>
 
+<section id="occlusion" class="occ" hidden>
+<h1>The first molars, <em>in occlusion.</em></h1>
+<p class="lede">The first permanent molars are the <b>key of occlusion</b>. Angle's classification reads the bite from one relationship: where the mesiobuccal cusp of the upper 6 sits against the buccal groove of the lower 6.</p>
+<div class="modes" id="occModes" role="group" aria-label="Angle class"><button data-c="1" aria-pressed="true">Class I</button><button data-c="2" aria-pressed="false">Class II</button><button data-c="3" aria-pressed="false">Class III</button></div>
+<div class="occfig"><svg id="occSvg" viewBox="95 32 450 368" role="img" aria-label="Buccal view of the upper and lower first molars in occlusion"></svg></div>
+<div class="legend"><span><i></i>Mesiobuccal cusp of the upper 6</span><span><i class="g"></i>Mesiobuccal groove of the lower 6</span></div>
+<p class="occstate" id="occState"></p>
+<p class="small">Schematic buccal view of the right side, mesial (front) to the right. Shapes are simplified, and the shift between classes is shown as one cusp width.</p>
+<h3>Angle's classes</h3>
+<div class="cls">
+<div><b>Class I</b>Orthognathic, the normal relation. The upper 6 sits slightly posterior to the lower 6, its mesiobuccal cusp in line with the mesiobuccal groove of the lower 6.</div>
+<div><b>Class II</b>Retrognathic. The mandible is retruded, so the buccal groove of the lower 6 lies posterior to the mesiobuccal cusp of the upper 6.</div>
+<div><b>Class III</b>Prognathic. The mandible is protruded, so the buccal groove of the lower 6 lies anterior to the mesiobuccal cusp of the upper 6.</div>
+</div>
+<h3>Why the first molars are the key</h3>
+<ul>
+<li>They are the first permanent teeth to develop and erupt.</li>
+<li>They are guided into place by the deciduous second molars.</li>
+<li>They are the largest teeth in the arch.</li>
+<li>Their eruption isn't disturbed, because they have no deciduous predecessors.</li>
+<li>The upper 6 is preferred as the reference, since the maxilla is fixed to the skull.</li>
+</ul>
+<h3>Upper and lower 6 in centric occlusion</h3>
+<p><b>Buccal side.</b> The buccal cusps of the upper 6 are free of contact: the mesiobuccal cusp lies in line with the buccal groove of the lower 6, and the distobuccal cusp in the buccal embrasure between the lower 6 and 7. The buccal cusps of the lower 6 are the working ones: the mesiobuccal cusp contacts the mesial marginal ridge of the upper 6 and the distal marginal ridge of the upper 5, the distobuccal cusp rests in the central fossa of the upper 6, and the distal cusp rests in its distal triangular fossa.</p>
+<p><b>Lingual side.</b> The lingual cusps of the upper 6 do the work: the mesiolingual cusp rests in the central fossa of the lower 6, and the distolingual cusp contacts the mesial marginal ridge of the lower 7. The lingual cusps of the lower 6 are free: the mesiolingual cusp lies in the lingual embrasure between the upper 6 and 5, and the distolingual cusp in the lingual groove of the upper 6.</p>
+<p class="small">Rule of thumb from the handout: in the upper arch the buccal cusps are free and the lingual cusps function; in the lower arch it's the other way round.</p>
+</section>
+
 <section id="quiz" class="quiz" hidden>
+<div class="modes" id="quizModes" role="group" aria-label="Quiz mode"><button data-mode="quick" aria-pressed="true">Quick quiz</button><button data-mode="spot" aria-pressed="false">Spotter (timed)</button></div>
 <div class="qmeta"><span>Score <b id="qScore">0/0</b></span><span class="streak" id="qStreakWrap">Streak <b id="qStreak">0</b></span><span>Best <b id="qBest">0</b></span></div>
 <div class="accbar"><i id="accbar"></i></div>
 <figure><div class="stage"><div class="loadbar" id="barQ"></div><model-viewer id="viewerQ" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="0.92" interpolation-decay="140"></model-viewer></div></figure>
-<div class="qtext" id="qText"></div>
+<div class="qprog" id="qProg"></div><div class="qtext" id="qText"></div>
 <div class="opts" id="qOpts"></div>
 <div class="explain" id="qExplain"></div>
-<button class="next" id="qNext" hidden>Next question <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div id="qSummary"></div><button class="next" id="qNext" hidden>Next question <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </section>
 
 <section id="about" class="about" hidden>
@@ -190,7 +278,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <h3>How to use it</h3>
 <ul><li>Drag a model to rotate it; scroll or pinch to zoom.</li><li>Tap a dot to see the name of the structure.</li><li>The comparison table marks every feature that differs between the two teeth.</li><li>Quiz mode asks you to identify teeth from the 3D model and recall their features.</li></ul>
 <h3>Sources</h3>
-<p>Descriptions are based on the Faculty's Year 1 dental anatomy course material. Always check details against your own course handouts.</p>
+<p>Descriptions follow the Human Dentition handouts used at the Faculty of Dentistry, BUE (Prof. Reham Magdy, Terms 1 and 2): chronology, aspects, roots and pulp for each molar, and the FDI, Universal and Palmer numbering systems. Always check details against your own course handouts.</p>
 <h3>Credits</h3>
 <p>3D models: University of Dundee, School of Dentistry, published on Sketchfab.</p>
 <h3>Made by</h3>
@@ -216,75 +304,171 @@ const TEETH = [
 ];
 
 const toothInfo={
-"maxillary_first_molar.glb":{
-"General Features":"Largest maxillary molar. Crown outline rhomboidal. Three roots: mesiobuccal root, distobuccal root, and palatal root. Roots widely divergent providing strong anchorage.",
-"Chronology":"Calcification begins at 4 months in utero. Eruption occurs at 6 to 7 years. Root completion at 9 to 10 years.",
-"Cusps":"Four major cusps: mesiobuccal cusp, distobuccal cusp, mesiolingual cusp, and distolingual cusp. The mesiolingual cusp is the largest and tallest.",
-"Elevations & Depressions":"Prominent oblique ridge connecting mesiolingual cusp to distobuccal cusp. Central fossa, distal fossa, and triangular fossae present. Central developmental groove, buccal groove, and distolingual groove visible.",
-"Contact Areas":"Mesial contact located at the junction of occlusal and middle third. Distal contact located in the middle third and slightly more cervical than mesial contact."},
-"maxillary_second_molar.glb":{
-"General Features":"Smaller than maxillary first molar. Crown outline rhomboidal or heart-shaped due to reduction of distolingual portion. Three roots present but less divergent and closer together.",
-"Chronology":"Eruption occurs at 12 to 13 years. Root completion at 14 to 16 years.",
-"Cusps":"Four cusps: mesiobuccal cusp, distobuccal cusp, mesiolingual cusp, and distolingual cusp. The distolingual cusp is commonly reduced in size.",
-"Elevations & Depressions":"Oblique ridge present but less prominent than first molar. Central fossa and distal fossa present. Shorter central developmental groove.",
-"Contact Areas":"Mesial contact located in the middle third. Distal contact also located in the middle third and positioned slightly more cervical."},
-"maxillary_third_molar.glb":{
-"General Features":"Most variable tooth in the oral cavity in crown shape, cusp number, and root morphology. Roots commonly fused and may be curved distally.",
-"Chronology":"Eruption occurs between 17 and 21 years. Root completion between 18 and 25 years.",
-"Cusps":"Commonly three cusps: mesiobuccal cusp, distobuccal cusp, and mesiolingual cusp. A distolingual cusp may be absent.",
-"Elevations & Depressions":"Irregular occlusal anatomy. Central fossa shallow. Developmental grooves wrinkled and inconsistent.",
-"Contact Areas":"Mesial contact located in middle third. Distal contact often small or poorly defined due to anatomical variation."},
-"mandibular_first_molar.glb":{
-"General Features":"Largest mandibular molar. Crown outline pentagonal. Two roots: mesial root and distal root. Mesial root broader buccolingually.",
-"Chronology":"Eruption occurs at 6 to 7 years. Root completion at 9 to 10 years.",
-"Cusps":"Five cusps: mesiobuccal cusp, distobuccal cusp, distal cusp, mesiolingual cusp, and distolingual cusp.",
-"Elevations & Depressions":"Y-shaped groove pattern formed by central groove, mesiobuccal groove, and distobuccal groove. Central fossa and two triangular fossae present.",
-"Contact Areas":"Mesial contact located at junction of occlusal and middle third. Distal contact located in middle third."},
-"mandibular_second_molar.glb":{
-"General Features":"Crown outline rectangular. Two roots present, less divergent than first molar.",
-"Chronology":"Eruption occurs at 11 to 13 years. Root completion at 14 to 15 years.",
-"Cusps":"Four cusps: mesiobuccal cusp, distobuccal cusp, mesiolingual cusp, and distolingual cusp. Cusps nearly equal in size.",
-"Elevations & Depressions":"Cross-shaped groove pattern formed by central groove and buccal and lingual grooves. Central fossa present.",
-"Contact Areas":"Mesial and distal contacts located in middle third of crown."},
-"mandibular_third_molar.glb":{
-"General Features":"Most variable tooth in the oral cavity in both crown form and root morphology. Roots often fused and irregular.",
-"Chronology":"Eruption occurs between 17 and 21 years. Root completion between 18 and 25 years.",
-"Cusps":"Usually four or five cusps including mesiobuccal cusp, distobuccal cusp, distal cusp, mesiolingual cusp, and distolingual cusp depending on variation.",
-"Elevations & Depressions":"Irregular occlusal surface with wrinkled grooves and shallow fossae.",
-"Contact Areas":"Contact areas variable and often reduced in size."},
-"maxillary_first_molar_with_cusp_of_carabelli.glb":{
-"General Features":"Maxillary first molar with additional anatomical variation on mesiolingual cusp. Crown outline rhomboidal. Three roots: mesiobuccal root, distobuccal root, and palatal root.",
-"Chronology":"Calcification begins at 4 months in utero. Eruption at 6 to 7 years. Root completion at 9 to 10 years.",
-"Cusps":"Five cusps: mesiobuccal cusp, distobuccal cusp, mesiolingual cusp, distolingual cusp, and cusp of Carabelli located on lingual surface of mesiolingual cusp.",
-"Elevations & Depressions":"Oblique ridge connects mesiolingual cusp and distobuccal cusp. Developmental groove may extend from cusp of Carabelli toward lingual surface.",
-"Contact Areas":"Mesial contact at junction of occlusal and middle third. Distal contact located in middle third slightly more cervical.",
-"Clinical Significance":"The groove associated with cusp of Carabelli may predispose to plaque retention and dental caries. It is important in restorative dentistry for accurate crown morphology reproduction."},
-"maxillary_first_molar_with_two_root_canals.glb":{
-"General Features":"Maxillary first molar with common variation of two canals within mesiobuccal root. Three roots present: mesiobuccal root, distobuccal root, and palatal root.",
-"Chronology":"Calcification begins at 4 months in utero. Eruption at 6 to 7 years. Root completion at 9 to 10 years.",
-"Cusps":"Four major cusps: mesiobuccal cusp, distobuccal cusp, mesiolingual cusp, and distolingual cusp.",
-"Elevations & Depressions":"Prominent oblique ridge. Central fossa and distal fossa present. Central developmental groove well defined.",
-"Contact Areas":"Mesial contact at junction of occlusal and middle third. Distal contact located in middle third slightly more cervical.",
-"Clinical Significance":"Presence of second canal in mesiobuccal root is highly significant in endodontic treatment. Failure to detect and treat this canal is a common cause of root canal therapy failure."}
+"maxillary_first_molar.glb": {
+"Overview": "<p>The largest tooth in the maxillary arch. Four well-developed cusps (two buccal, two lingual) plus a fifth elevation, the <b>tubercle of Carabelli</b>, which is characteristic of this tooth. Formed from four lobes, one per cusp. Wider buccolingually than mesiodistally, like all upper molars.</p><p>Cusp size: <b>mesiolingual &gt; mesiobuccal &gt; distobuccal &gt; distolingual</b>.</p>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>4 months in utero</td></tr><tr><th>First evidence of calcification</th><td>At birth</td></tr><tr><th>Enamel completed</th><td>3–4 years</td></tr><tr><th>Eruption</th><td>6–7 years</td></tr><tr><th>Root completed</th><td>9–10 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Buccal</dt><dd>Trapezoid, short side cervical. Buccal groove sits distal of centre, so the mesiobuccal cusp is broader. Distobuccal cusp looks sharper (slopes meet at a right angle). Mesial contact at the occlusal/middle third junction, distal contact in the middle third.</dd><dt>Lingual</dt><dd>No lingual convergence. Mesiolingual cusp takes about 3/5 of the width, distolingual about 2/5. Tubercle of Carabelli on the mesiolingual cusp, cut off by the fifth cusp groove.</dd><dt>Mesial</dt><dd>Trapezoid, short side occlusal. Only the mesiobuccal cusp, mesiolingual cusp and Carabelli show. Mesial marginal ridge irregular, at the occlusal/middle third junction.</dd><dt>Distal</dt><dd>Distal marginal ridge sits more cervically, so all four cusps are seen. Cervical line almost straight. Root trunk about 5 mm.</dd><dt>Occlusal</dt><dd>Rhomboidal. Obtuse angles at the mesiolingual and distobuccal corners. Oblique ridge joins the mesiolingual and distobuccal cusps. Two major fossae (central, distal) and two minor (mesial and distal triangular).</dd></dl>",
+"Roots & pulp": "<p>Three widely separated roots: <b>mesiobuccal, distobuccal and palatal</b>. The two buccal roots form the \"cow horns\" shape; their bifurcation is about 4 mm from the cervical line. The palatal root is the largest and longest, banana-shaped from the mesial, with its apex in line with the lingual groove.</p><p>Pulp: four pulp horns and <b>mostly four canals</b> (the mesiobuccal root usually has two). At the cervical line the canals form a triangle, with the mesiobuccal–palatal line as its base.</p>",
+"Identify it": "<ul class=\"chk\"><li>Three roots, one of them palatal → upper molar</li><li>Tubercle of Carabelli or its groove on the mesiolingual cusp → first molar</li><li>Clear rhomboid with a strong oblique ridge, four well-formed cusps</li><li>Roots widely spread, not fused</li></ul><p class=\"small\"><b>Right or left?</b> The palatal root and Carabelli are lingual; the oblique ridge runs from the mesiolingual to the distobuccal cusp; the crown narrows distally.</p>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>16</td><td>26</td></tr><tr><th>Universal</th><td>#3</td><td>#14</td></tr><tr><th>Palmer</th><td><span class=\"pal\">6┘</span></td><td><span class=\"pal\">└6</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+},
+"maxillary_second_molar.glb": {
+"Overview": "<p>Helps the first molar in function and has the same basic form, but smaller: about 0.5 mm shorter cervico-occlusally and 1 mm narrower mesiodistally. <b>No tubercle of Carabelli.</b> More supplemental grooves, so the occlusal surface looks more wrinkled.</p><p>Two crown forms: <b>rhomboidal</b> (most frequent, the rhomboid more accentuated) and <b>heart-shaped</b> (distolingual cusp poorly developed or missing, leaving two buccal and one lingual cusp).</p>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>1 year</td></tr><tr><th>First evidence of calcification</th><td>2.5–3 years</td></tr><tr><th>Enamel completed</th><td>7–8 years</td></tr><tr><th>Eruption</th><td>12–13 years</td></tr><tr><th>Root completed</th><td>14–16 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Buccal</dt><dd>Buccal groove even more distal, so the mesiobuccal cusp is larger than the distobuccal. Buccal roots inclined more distally than on the first molar.</dd><dt>Lingual</dt><dd>Mesiolingual cusp smaller than on the first molar. Distolingual cusp smaller, sometimes much reduced. No fifth cusp. Palatal root apex shifted distally.</dd><dt>Mesial</dt><dd>No Carabelli. Roots less divergent.</dd><dt>Distal</dt><dd>Distobuccal cusp smaller than on the first molar.</dd><dt>Occlusal</dt><dd>More constricted mesiodistally. Rhomboidal or heart-shaped. More supplemental grooves.</dd></dl>",
+"Roots & pulp": "<p>Three roots (two buccal, one palatal), less divergent and more distally inclined than the first molar.</p><p>Pulp: four pulp horns and usually <b>three canals</b>, one per root. Two canals in the mesiobuccal root are not common here.</p>",
+"Identify it": "<ul class=\"chk\"><li>Upper molar (three roots, palatal root) without Carabelli</li><li>Roots closer together and tilted distally</li><li>Distolingual cusp small or missing, possibly heart-shaped</li><li>More wrinkled occlusal surface than the first molar</li></ul>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>17</td><td>27</td></tr><tr><th>Universal</th><td>#2</td><td>#15</td></tr><tr><th>Palmer</th><td><span class=\"pal\">7┘</span></td><td><span class=\"pal\">└7</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+},
+"maxillary_third_molar.glb": {
+"Overview": "<p>The <b>most variable tooth in the upper arch</b>. Most commonly <b>heart-shaped</b>: the distolingual cusp is very small, poorly developed or absent, leaving three cusps. Sometimes rhomboidal like the first molar.</p><p>Shorter and narrower mesiodistally than the second molar, more rounded, with many supplemental grooves.</p>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>4 years</td></tr><tr><th>First evidence of calcification</th><td>7–9 years</td></tr><tr><th>Enamel completed</th><td>12–16 years</td></tr><tr><th>Eruption</th><td>17–21 years</td></tr><tr><th>Root completed</th><td>18–25 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Crown</dt><dd>Smaller and more rounded in all dimensions than the second molar. Usually three cusps: mesiobuccal, distobuccal, mesiolingual.</dd><dt>Occlusal</dt><dd>Heart-shaped is the commonest form. Many supplemental grooves give a wrinkled table.</dd></dl>",
+"Roots & pulp": "<p>Root form and number are extremely variable and smaller in all dimensions. The commonest type has <b>three roots, often fused</b>.</p><p>Pulp: varies with the shape of the tooth.</p>",
+"Identify it": "<ul class=\"chk\"><li>Small, rounded upper molar</li><li>Three cusps, heart-shaped occlusal outline</li><li>Roots short and often fused</li><li>Heavily wrinkled occlusal table</li></ul>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>18</td><td>28</td></tr><tr><th>Universal</th><td>#1</td><td>#16</td></tr><tr><th>Palmer</th><td><span class=\"pal\">8┘</span></td><td><span class=\"pal\">└8</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+},
+"mandibular_first_molar.glb": {
+"Overview": "<p>The largest tooth in the mandibular arch. <b>Five cusps</b>: mesiobuccal, distobuccal, distal, mesiolingual, distolingual, from five lobes (three buccal, two lingual). Wider mesiodistally than buccolingually, the opposite of the upper first molar.</p><p>The crown converges lingually and distally (distolingual convergence).</p>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>4 months in utero</td></tr><tr><th>First evidence of calcification</th><td>At birth</td></tr><tr><th>Enamel completed</th><td>2.5–3 years</td></tr><tr><th>Eruption</th><td>6–7 years</td></tr><tr><th>Root completed</th><td>9–10 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Buccal</dt><dd>Trapezoid. Three buccal cusps: mesiobuccal largest, then distobuccal, distal the smallest and sharpest. Mesiobuccal and distobuccal grooves; the distobuccal is longer. Faulty pits can form at the ends of the buccal grooves.</dd><dt>Lingual</dt><dd>Smaller than buccal (lingual convergence). Two lingual cusps, higher and more pointed than the buccal cusps; the mesiolingual is wider and higher. Lingual root trunk about 1 mm longer than buccal.</dd><dt>Mesial</dt><dd>Rhomboidal. Mesiobuccal cusp tip above the buccal third of the root, mesiolingual cusp in line with the lingual third. Large contact area, buccal, at the occlusal/middle third junction.</dd><dt>Distal</dt><dd>Crown shorter, narrower and tipped distally, so occlusal details show. Distal contact larger, in the middle third under the distal cusp.</dd><dt>Occlusal</dt><dd><b>Hexagonal.</b> Mesiobuccal cusp largest, the two lingual cusps almost equal, then distobuccal; distal cusp smallest. The central groove runs a <b>zigzag</b> course; mesiobuccal, distobuccal and lingual grooves branch from it.</dd></dl>",
+"Roots & pulp": "<p>Two widely separated roots, <b>mesial and distal</b>. The mesial root is broader and longer and may be bifid; the distal root is straighter, narrower and more pointed. Root trunk about 3–4 mm. Occasionally the mesial root splits off a thin lingual root, giving three roots.</p><p>Pulp: five pulp horns and most probably <b>three canals</b>, two in the mesial root and one in the distal.</p>",
+"Identify it": "<ul class=\"chk\"><li>Two roots, mesial and distal → lower molar</li><li>Five cusps, including a small distal cusp → first molar</li><li>Two buccal grooves on the buccal surface</li><li>Hexagonal occlusal outline, zigzag central groove</li></ul><p class=\"small\"><b>Right or left?</b> The distal cusp is distal; the mesial root is the broader one; the crown narrows lingually and distally.</p>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>46</td><td>36</td></tr><tr><th>Universal</th><td>#30</td><td>#19</td></tr><tr><th>Palmer</th><td><span class=\"pal\">6┐</span></td><td><span class=\"pal\">┌6</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+},
+"mandibular_second_molar.glb": {
+"Overview": "<p>Supplements the first molar and is slightly smaller in all dimensions. <b>Four cusps</b>, two buccal and two lingual, with two roots, mesial and distal. More supplemental grooves than the first molar.</p>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>1 year</td></tr><tr><th>First evidence of calcification</th><td>2.5–3 years</td></tr><tr><th>Enamel completed</th><td>7–8 years</td></tr><tr><th>Eruption</th><td>11–13 years</td></tr><tr><th>Root completed</th><td>14–15 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Buccal</dt><dd>Shorter and narrower than the lower 6. One buccal groove only, which may end in a buccal pit. Cervical ridge less prominent. Cervical line nearly straight.</dd><dt>Lingual</dt><dd>Less lingual convergence than the first molar. Two pointed lingual cusps of nearly the same size.</dd><dt>Mesial</dt><dd>Rhomboidal with lingual inclination. Occlusal table more constricted than the lower 6. Mesial contact at the occlusal/middle third junction, buccally placed.</dd><dt>Distal</dt><dd>Distobuccal cusp is the shortest. Distal marginal ridge more cervical, so much of the occlusal surface shows. Distal contact centred.</dd><dt>Occlusal</dt><dd><b>Rectangular.</b> Buccal and lingual grooves meet the central groove in a <b>cross-shaped</b> pattern, dividing the crown into four nearly equal parts.</dd></dl>",
+"Roots & pulp": "<p>Two roots, shorter and closer together than on the first molar, and more inclined distally. Longer root trunk with a deep developmental depression. Mesial root slightly longer than distal.</p><p>Pulp: four pulp horns. Usually <b>two canals</b>, one per root; may have three, with two in the mesial root.</p>",
+"Identify it": "<ul class=\"chk\"><li>Two roots, mesial and distal → lower molar</li><li>Four cusps and one buccal groove → second molar</li><li>Cross-shaped groove pattern, rectangular outline</li><li>Roots closer together and tilted distally</li></ul>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>47</td><td>37</td></tr><tr><th>Universal</th><td>#31</td><td>#18</td></tr><tr><th>Palmer</th><td><span class=\"pal\">7┐</span></td><td><span class=\"pal\">┌7</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+},
+"mandibular_third_molar.glb": {
+"Overview": "<p>Extremely variable in crown and root. The occlusal surface is irregular, with many supplemental grooves giving a wrinkled look.</p><ul class=\"plain\"><li><b>Type I (50%):</b> four cusps, rectangular, like the second molar</li><li><b>Type II (40%):</b> five cusps, hexagonal, like the first molar</li><li><b>Type III (10%):</b> more than five or fewer than four cusps</li></ul>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>4 years</td></tr><tr><th>First evidence of calcification</th><td>8–10 years</td></tr><tr><th>Enamel completed</th><td>12–16 years</td></tr><tr><th>Eruption</th><td>17–21 years</td></tr><tr><th>Root completed</th><td>18–25 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Crown</dt><dd>Resembles the lower 7 (four cusps) or the lower 6 (five cusps).</dd><dt>Occlusal</dt><dd>Irregular groove pattern with numerous supplemental grooves.</dd></dl>",
+"Roots & pulp": "<p>Roots usually shorter than the first or second molar and may be excessively curved distally. They may be slightly separated or <b>fused</b> for all or part of their length.</p><p>Pulp: follows the general outline of the tooth, but is variable.</p>",
+"Identify it": "<ul class=\"chk\"><li>Lower molar that doesn't fit the 6 or 7 cleanly</li><li>Very wrinkled occlusal table</li><li>Short roots, often fused or curved distally</li></ul>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>48</td><td>38</td></tr><tr><th>Universal</th><td>#32</td><td>#17</td></tr><tr><th>Palmer</th><td><span class=\"pal\">8┐</span></td><td><span class=\"pal\">┌8</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+},
+"maxillary_first_molar_with_cusp_of_carabelli.glb": {
+"Overview": "<p>The largest tooth in the maxillary arch. Four well-developed cusps (two buccal, two lingual) plus a fifth elevation, the <b>tubercle of Carabelli</b>, which is characteristic of this tooth. Formed from four lobes, one per cusp. Wider buccolingually than mesiodistally, like all upper molars.</p><p>Cusp size: <b>mesiolingual &gt; mesiobuccal &gt; distobuccal &gt; distolingual</b>.</p><p>This model shows the <b>tubercle of Carabelli</b> clearly: a small, non-functional fifth elevation on the lingual surface of the mesiolingual cusp. It may be well defined or barely visible.</p>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>4 months in utero</td></tr><tr><th>First evidence of calcification</th><td>At birth</td></tr><tr><th>Enamel completed</th><td>3–4 years</td></tr><tr><th>Eruption</th><td>6–7 years</td></tr><tr><th>Root completed</th><td>9–10 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Buccal</dt><dd>Trapezoid, short side cervical. Buccal groove sits distal of centre, so the mesiobuccal cusp is broader. Distobuccal cusp looks sharper (slopes meet at a right angle). Mesial contact at the occlusal/middle third junction, distal contact in the middle third.</dd><dt>Lingual</dt><dd>No lingual convergence. Mesiolingual cusp takes about 3/5 of the width, distolingual about 2/5. Tubercle of Carabelli on the mesiolingual cusp, cut off by the fifth cusp groove.</dd><dt>Mesial</dt><dd>Trapezoid, short side occlusal. Only the mesiobuccal cusp, mesiolingual cusp and Carabelli show. Mesial marginal ridge irregular, at the occlusal/middle third junction.</dd><dt>Distal</dt><dd>Distal marginal ridge sits more cervically, so all four cusps are seen. Cervical line almost straight. Root trunk about 5 mm.</dd><dt>Occlusal</dt><dd>Rhomboidal. Obtuse angles at the mesiolingual and distobuccal corners. Oblique ridge joins the mesiolingual and distobuccal cusps. Two major fossae (central, distal) and two minor (mesial and distal triangular).</dd></dl>",
+"Roots & pulp": "<p>Three widely separated roots: <b>mesiobuccal, distobuccal and palatal</b>. The two buccal roots form the \"cow horns\" shape; their bifurcation is about 4 mm from the cervical line. The palatal root is the largest and longest, banana-shaped from the mesial, with its apex in line with the lingual groove.</p><p>Pulp: four pulp horns and <b>mostly four canals</b> (the mesiobuccal root usually has two). At the cervical line the canals form a triangle, with the mesiobuccal–palatal line as its base.</p>",
+"Identify it": "<ul class=\"chk\"><li>Three roots, one of them palatal → upper molar</li><li>Tubercle of Carabelli or its groove on the mesiolingual cusp → first molar</li><li>Clear rhomboid with a strong oblique ridge, four well-formed cusps</li><li>Roots widely spread, not fused</li></ul><p class=\"small\"><b>Right or left?</b> The palatal root and Carabelli are lingual; the oblique ridge runs from the mesiolingual to the distobuccal cusp; the crown narrows distally.</p>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>16</td><td>26</td></tr><tr><th>Universal</th><td>#3</td><td>#14</td></tr><tr><th>Palmer</th><td><span class=\"pal\">6┘</span></td><td><span class=\"pal\">└6</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+},
+"maxillary_first_molar_with_two_root_canals.glb": {
+"Overview": "<p>The largest tooth in the maxillary arch. Four well-developed cusps (two buccal, two lingual) plus a fifth elevation, the <b>tubercle of Carabelli</b>, which is characteristic of this tooth. Formed from four lobes, one per cusp. Wider buccolingually than mesiodistally, like all upper molars.</p><p>Cusp size: <b>mesiolingual &gt; mesiobuccal &gt; distobuccal &gt; distolingual</b>.</p>",
+"Chronology": "<table class=\"chron\"><tr><th>Appearance of dental organ</th><td>4 months in utero</td></tr><tr><th>First evidence of calcification</th><td>At birth</td></tr><tr><th>Enamel completed</th><td>3–4 years</td></tr><tr><th>Eruption</th><td>6–7 years</td></tr><tr><th>Root completed</th><td>9–10 years</td></tr></table>",
+"Aspects": "<dl class=\"asp\"><dt>Buccal</dt><dd>Trapezoid, short side cervical. Buccal groove sits distal of centre, so the mesiobuccal cusp is broader. Distobuccal cusp looks sharper (slopes meet at a right angle). Mesial contact at the occlusal/middle third junction, distal contact in the middle third.</dd><dt>Lingual</dt><dd>No lingual convergence. Mesiolingual cusp takes about 3/5 of the width, distolingual about 2/5. Tubercle of Carabelli on the mesiolingual cusp, cut off by the fifth cusp groove.</dd><dt>Mesial</dt><dd>Trapezoid, short side occlusal. Only the mesiobuccal cusp, mesiolingual cusp and Carabelli show. Mesial marginal ridge irregular, at the occlusal/middle third junction.</dd><dt>Distal</dt><dd>Distal marginal ridge sits more cervically, so all four cusps are seen. Cervical line almost straight. Root trunk about 5 mm.</dd><dt>Occlusal</dt><dd>Rhomboidal. Obtuse angles at the mesiolingual and distobuccal corners. Oblique ridge joins the mesiolingual and distobuccal cusps. Two major fossae (central, distal) and two minor (mesial and distal triangular).</dd></dl>",
+"Roots & pulp": "<p>Three widely separated roots: <b>mesiobuccal, distobuccal and palatal</b>. The two buccal roots form the \"cow horns\" shape; their bifurcation is about 4 mm from the cervical line. The palatal root is the largest and longest, banana-shaped from the mesial, with its apex in line with the lingual groove.</p><p>Pulp: four pulp horns and <b>mostly four canals</b> (the mesiobuccal root usually has two). At the cervical line the canals form a triangle, with the mesiobuccal–palatal line as its base.</p><p>This model shows the <b>two canals in the mesiobuccal root</b>. They can open in one apical foramen or two. Finding the second one matters in root canal treatment.</p>",
+"Identify it": "<ul class=\"chk\"><li>Three roots, one of them palatal → upper molar</li><li>Tubercle of Carabelli or its groove on the mesiolingual cusp → first molar</li><li>Clear rhomboid with a strong oblique ridge, four well-formed cusps</li><li>Roots widely spread, not fused</li></ul><p class=\"small\"><b>Right or left?</b> The palatal root and Carabelli are lingual; the oblique ridge runs from the mesiolingual to the distobuccal cusp; the crown narrows distally.</p>",
+"Numbering": "<table class=\"num\"><tr><th></th><th>Right</th><th>Left</th></tr><tr><th>FDI</th><td>16</td><td>26</td></tr><tr><th>Universal</th><td>#3</td><td>#14</td></tr><tr><th>Palmer</th><td><span class=\"pal\">6┘</span></td><td><span class=\"pal\">└6</span></td></tr></table><p class=\"small\">FDI: first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right), second is the tooth. Read the digits separately, e.g. \"one six\". Universal counts 1–32 from the upper right third molar round to the lower right third molar. Palmer draws the quadrant as if facing the patient.</p>"
+}
 };
 
-const ROWS=[["arch","Arch"],["outline","Crown outline"],["cusps","Cusps"],["roots","Roots"],["grooves","Groove pattern"],["oblique","Oblique ridge"],["erupt","Eruption"],["rootc","Root completion"]];
+const ROWS=[["arch", "Arch"], ["outline", "Occlusal outline"], ["cusps", "Cusps"], ["roots", "Roots"], ["canals", "Root canals"], ["grooves", "Groove pattern"], ["calc", "Calcification begins"], ["erupt", "Eruption"], ["rootc", "Root completion"]];
 const FACTS={
-"maxillary_first_molar.glb":{arch:"Maxillary",outline:"Rhomboidal",cusps:"4 (mesiolingual largest)",roots:"3: MB, DB, palatal, widely divergent",grooves:"Central, buccal and distolingual grooves",oblique:"Prominent",erupt:"6–7 years",rootc:"9–10 years"},
-"maxillary_second_molar.glb":{arch:"Maxillary",outline:"Rhomboidal or heart-shaped",cusps:"4 (distolingual reduced)",roots:"3, less divergent, closer together",grooves:"Shorter central groove",oblique:"Present, less prominent",erupt:"12–13 years",rootc:"14–16 years"},
-"maxillary_third_molar.glb":{arch:"Maxillary",outline:"Variable",cusps:"Commonly 3 (distolingual may be absent)",roots:"Commonly fused, may curve distally",grooves:"Irregular, wrinkled",oblique:"Irregular anatomy",erupt:"17–21 years",rootc:"18–25 years"},
-"mandibular_first_molar.glb":{arch:"Mandibular",outline:"Pentagonal",cusps:"5 (includes distal cusp)",roots:"2: mesial and distal",grooves:"Y-shaped",oblique:"Absent",erupt:"6–7 years",rootc:"9–10 years"},
-"mandibular_second_molar.glb":{arch:"Mandibular",outline:"Rectangular",cusps:"4, nearly equal",roots:"2, less divergent",grooves:"Cross-shaped",oblique:"Absent",erupt:"11–13 years",rootc:"14–15 years"},
-"mandibular_third_molar.glb":{arch:"Mandibular",outline:"Variable",cusps:"4 or 5, variable",roots:"Often fused and irregular",grooves:"Irregular, wrinkled",oblique:"Absent",erupt:"17–21 years",rootc:"18–25 years"},
-"maxillary_first_molar_with_cusp_of_carabelli.glb":{arch:"Maxillary",outline:"Rhomboidal",cusps:"5 (includes cusp of Carabelli)",roots:"3: MB, DB, palatal",grooves:"Groove may run from cusp of Carabelli",oblique:"Present",erupt:"6–7 years",rootc:"9–10 years"},
-"maxillary_first_molar_with_two_root_canals.glb":{arch:"Maxillary",outline:"Rhomboidal",cusps:"4",roots:"3 (two canals in MB root)",grooves:"Central groove well defined",oblique:"Prominent",erupt:"6–7 years",rootc:"9–10 years"}
+"maxillary_first_molar.glb": {
+"arch": "Maxillary",
+"outline": "Rhomboidal",
+"cusps": "4 + tubercle of Carabelli",
+"roots": "3: MB, DB, palatal, widely divergent",
+"canals": "Mostly 4 (2 in MB root)",
+"grooves": "Oblique ridge with transverse groove",
+"calc": "At birth",
+"erupt": "6–7 years",
+"rootc": "9–10 years"
+},
+"maxillary_second_molar.glb": {
+"arch": "Maxillary",
+"outline": "Rhomboidal or heart-shaped",
+"cusps": "4, distolingual reduced; no Carabelli",
+"roots": "3, less divergent, tilted distally",
+"canals": "Usually 3",
+"grooves": "More supplemental grooves",
+"calc": "2.5–3 years",
+"erupt": "12–13 years",
+"rootc": "14–16 years"
+},
+"maxillary_third_molar.glb": {
+"arch": "Maxillary",
+"outline": "Heart-shaped (commonest)",
+"cusps": "Usually 3",
+"roots": "Usually 3, often fused",
+"canals": "Variable",
+"grooves": "Many supplemental grooves",
+"calc": "7–9 years",
+"erupt": "17–21 years",
+"rootc": "18–25 years"
+},
+"mandibular_first_molar.glb": {
+"arch": "Mandibular",
+"outline": "Hexagonal",
+"cusps": "5, including a distal cusp",
+"roots": "2: mesial and distal, widely separated",
+"canals": "Most probably 3 (2 mesial)",
+"grooves": "Zigzag central groove",
+"calc": "At birth",
+"erupt": "6–7 years",
+"rootc": "9–10 years"
+},
+"mandibular_second_molar.glb": {
+"arch": "Mandibular",
+"outline": "Rectangular",
+"cusps": "4",
+"roots": "2, closer together, tilted distally",
+"canals": "Usually 2, may be 3",
+"grooves": "Cross-shaped",
+"calc": "2.5–3 years",
+"erupt": "11–13 years",
+"rootc": "14–15 years"
+},
+"mandibular_third_molar.glb": {
+"arch": "Mandibular",
+"outline": "Rectangular or hexagonal",
+"cusps": "4 (50%) or 5 (40%)",
+"roots": "2, short, often fused",
+"canals": "Variable",
+"grooves": "Irregular, wrinkled",
+"calc": "8–10 years",
+"erupt": "17–21 years",
+"rootc": "18–25 years"
+},
+"maxillary_first_molar_with_cusp_of_carabelli.glb": {
+"arch": "Maxillary",
+"outline": "Rhomboidal",
+"cusps": "4 + tubercle of Carabelli",
+"roots": "3: MB, DB, palatal, widely divergent",
+"canals": "Mostly 4 (2 in MB root)",
+"grooves": "Oblique ridge with transverse groove",
+"calc": "At birth",
+"erupt": "6–7 years",
+"rootc": "9–10 years"
+},
+"maxillary_first_molar_with_two_root_canals.glb": {
+"arch": "Maxillary",
+"outline": "Rhomboidal",
+"cusps": "4 + tubercle of Carabelli",
+"roots": "3: MB, DB, palatal, widely divergent",
+"canals": "Mostly 4 (2 in MB root)",
+"grooves": "Oblique ridge with transverse groove",
+"calc": "At birth",
+"erupt": "6–7 years",
+"rootc": "9–10 years"
+}
 };
 
 const QFIELDS={
-roots:{q:"How many roots does this tooth normally have?",val:{"maxillary_first_molar.glb":"3","maxillary_second_molar.glb":"3","maxillary_third_molar.glb":"Usually fused","mandibular_first_molar.glb":"2","mandibular_second_molar.glb":"2","mandibular_third_molar.glb":"Usually fused","maxillary_first_molar_with_cusp_of_carabelli.glb":"3"},extra:["1","4"]},
-erupt:{q:"When does this tooth erupt?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.erupt])),extra:["9–10 years"]},
-outline:{q:"What is its crown outline (occlusal view)?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.outline])),extra:["Triangular"]},
-cusps:{q:"How many cusps does it usually have?",val:{"maxillary_first_molar.glb":"4","maxillary_second_molar.glb":"4","maxillary_third_molar.glb":"Commonly 3","mandibular_first_molar.glb":"5","mandibular_second_molar.glb":"4","mandibular_third_molar.glb":"4 or 5","maxillary_first_molar_with_cusp_of_carabelli.glb":"5"},extra:["2","6"]}
+roots:{q:"How many roots does this tooth normally have?",val:{"maxillary_first_molar.glb":"3, widely separated","maxillary_second_molar.glb":"3, less divergent","maxillary_third_molar.glb":"Usually 3, often fused","mandibular_first_molar.glb":"2, widely separated","mandibular_second_molar.glb":"2, closer together","mandibular_third_molar.glb":"2, often fused","maxillary_first_molar_with_cusp_of_carabelli.glb":"3, widely separated"},extra:["1","4"]},
+erupt:{q:"When does this tooth erupt?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.erupt])),extra:["9–10 years","8–9 years"]},
+calc:{q:"When does calcification of this tooth begin?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.calc])),extra:["4 months in utero","1 year"]},
+outline:{q:"What is its occlusal outline?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.outline])),extra:["Pentagonal","Triangular"]},
+cusps:{q:"How many cusps does it usually have?",val:{"maxillary_first_molar.glb":"4 + tubercle of Carabelli","maxillary_second_molar.glb":"4, distolingual reduced","maxillary_third_molar.glb":"Usually 3","mandibular_first_molar.glb":"5","mandibular_second_molar.glb":"4","mandibular_third_molar.glb":"4 or 5","maxillary_first_molar_with_cusp_of_carabelli.glb":"4 + tubercle of Carabelli"},extra:["2","6"]},
+canals:{q:"How many root canals does it usually have?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.canals])),extra:["1"]}
 };
 
 
@@ -294,7 +478,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const GROUPS=[["Maxillary",["maxillary_first_molar.glb","maxillary_second_molar.glb","maxillary_third_molar.glb"]],["Mandibular",["mandibular_first_molar.glb","mandibular_second_molar.glb","mandibular_third_molar.glb"]],["Variants",["maxillary_first_molar_with_cusp_of_carabelli.glb","maxillary_first_molar_with_two_root_canals.glb"]]];
-const OUTLINES={"Rhomboidal":"M8 12 L36 8 L40 36 L12 40 Z","Rhomboidal or heart-shaped":"M8 10 L38 8 L36 28 Q30 40 20 38 Q10 34 8 10 Z","Variable":"M10 14 Q16 6 28 9 Q40 12 37 26 Q35 40 22 38 Q8 36 9 24 Z","Pentagonal":"M8 16 L24 7 L41 14 L37 38 L11 38 Z","Rectangular":"M7 12 L41 12 L41 36 L7 36 Z"};
+const OUTLINES={"Rhomboidal":"M8 12 L36 8 L40 36 L12 40 Z","Rhomboidal or heart-shaped":"M8 10 L38 8 L36 28 Q30 40 20 38 Q10 34 8 10 Z","Variable":"M10 14 Q16 6 28 9 Q40 12 37 26 Q35 40 22 38 Q8 36 9 24 Z","Hexagonal":"M12 8 L36 8 L43 24 L36 40 L12 40 L5 24 Z","Heart-shaped (commonest)":"M8 10 L38 8 L36 28 Q30 40 20 38 Q10 34 8 10 Z","Rectangular or hexagonal":"M10 14 Q16 6 28 9 Q40 12 37 26 Q35 40 22 38 Q8 36 9 24 Z","Rectangular":"M7 12 L41 12 L41 36 L7 36 Z"};
 const outlineCell=v=>OUTLINES[v]?`<span class="outline"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${OUTLINES[v]}"/></svg>${esc(v)}</span>`:esc(v);
 let LABELS={};
 const editing=location.hash==='#edit';
@@ -321,7 +505,8 @@ function setModel(mv,file,bar){
  mv.addEventListener('load',()=>{
   const f=mv.getAttribute('src'),end=(f==='mandibular_first_molar.glb'?250:70);
   mv.cameraOrbit=`${end-40}deg 90deg auto`;mv.jumpCameraToGoal();
-  requestAnimationFrame(()=>{reveal(mv);mv.cameraOrbit=`${end}deg 80deg auto`});
+  requestAnimationFrame(()=>{reveal(mv);if(mv._spotOrbit){mv.cameraOrbit=mv._spotOrbit;mv._spotOrbit=null}else mv.cameraOrbit=`${end}deg 80deg auto`});
+  const g=document.querySelector(`.views[data-mv="${mv.id}"]`);if(g)g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view==='side'));mv.classList.remove('topview');
  });
  mv.addEventListener('error',()=>reveal(mv));
  let pend=0;const fix=()=>{pend=0;const r=mv.getBoundingClientRect();mv.querySelectorAll('.hotspot').forEach(h=>{const x=h.getBoundingClientRect().left;h.classList.toggle('left',x>r.left+r.width*0.58)})};
@@ -330,8 +515,40 @@ function setModel(mv,file,bar){
  setInterval(()=>{if(!pend&&mv.offsetParent)pend=requestAnimationFrame(fix)},400);
 });
 
+
+const LM={
+"Crown (enamel)":f=>"The anatomical crown is the part covered by enamel, and its length is constant. Enamel is the hardest tissue in the body: thickest over the cusps, thinning down to the cervical line. The clinical crown is whatever shows in the mouth, so it changes with the level of the gingiva.",
+"Cervical line (CEJ)":f=>"The junction between enamel and cementum at the neck of the tooth, dividing crown from root. "+({
+ "mandibular_first_molar.glb":"On the lower 6 it is irregular and sits about 1 mm more occlusally on the lingual side, which is why the lingual root trunk is longer.",
+ "mandibular_second_molar.glb":"On the lower 7 it is nearly straight buccally and may dip sharply towards the root bifurcation.",
+ "maxillary_first_molar.glb":"On the upper 6 it is irregular and only slightly curved rootwise, almost straight on the distal."}[f]||"On molars it is irregular and only slightly curved."),
+"Furcation":f=>"Where a multirooted tooth divides into its roots. The undivided part between the cervical line and the furcation is the root trunk. "+({
+ "mandibular_first_molar.glb":"On the lower 6 the root trunk is about 3–4 mm buccally and about 5 mm lingually, with a developmental depression.",
+ "mandibular_second_molar.glb":"The lower 7 has a longer root trunk than the lower 6, with a deep developmental depression.",
+ "maxillary_second_molar.glb":"On the upper 7 the roots are less divergent than on the upper 6."}[f]||""),
+"Palatal root":f=>"The largest and longest of the three roots, about 1 mm longer than the mesiobuccal root. Conical with a blunt apex, banana-shaped from the mesial, with its apex in line with the lingual groove of the crown.",
+"Buccal roots":f=>"The mesiobuccal and distobuccal roots. The mesiobuccal root curves distally from its middle third while the distobuccal root is straighter, giving the \"cow horns\" look. Their bifurcation is about 4 mm from the cervical line.",
+"Cusp of Carabelli":f=>"The tubercle of Carabelli: a fifth elevation on the lingual surface of the mesiolingual cusp, characteristic of the upper 6. It is small and non-functional, separated by the fifth cusp groove, and may be well defined or barely visible. The upper 7 has none.",
+"Pulp chamber":f=>"The single cavity in the centre of the crown. On the upper 6 it is broad and rectangular buccolingually, with four pulp horns.",
+"Root canals":f=>"The upper 6 mostly has four canals: two in the mesiobuccal root (opening in one or two apical foramina), one in the distobuccal root and one large, accessible palatal canal. At the cervical line they form a triangle.",
+"Roots (often fused)":f=>f.startsWith('maxillary')?"Root form and number on the upper 8 are extremely variable and smaller in all dimensions. The commonest type has three roots, often fused.":"Roots of the lower 8 are usually shorter than on the 6 or 7 and may curve sharply distally. They may be slightly separated or fused for all or part of their length.",
+"Three roots (MB, DB, palatal)":f=>"The same three roots as the upper 6, but less divergent and inclined more distally, with the palatal apex shifted distally. Usually one canal per root.",
+"Two roots (mesial and distal)":f=>"Two widely separated roots. The mesial root is broader and longer, may be bifid, and usually holds two canals; its apex lies below the mesiobuccal cusp. The distal root is straighter, narrower and more pointed.",
+"Root (one of two)":f=>"The lower 7 has two roots, mesial and distal. They are shorter and closer together than on the lower 6 and more inclined distally; the mesial root is slightly longer."
+};
+function showLM(mv,name,btn){
+ const box=$('lm'+mv.id.slice(-1));if(!box)return;
+ const file=mv.getAttribute('src'),was=btn.classList.contains('on');
+ mv.querySelectorAll('.hotspot.on').forEach(h=>h.classList.remove('on'));
+ if(was){box.innerHTML='';return}
+ btn.classList.add('on');
+ const txt=LM[name]?LM[name](file):'';
+ box.innerHTML=`<div class="lmnote"><button class="x" aria-label="Close">×</button><h4>${esc(name)}</h4><p>${esc(txt)}</p></div>`;
+ box.querySelector('.x').onclick=()=>{box.innerHTML='';btn.classList.remove('on')};
+}
 function renderHotspots(mv,file){
  mv.querySelectorAll('.hotspot').forEach(h=>h.remove());
+ const lmb=$('lm'+mv.id.slice(-1));if(lmb&&mv.id!=='viewerQ')lmb.innerHTML=(LABELS[file]||[]).length?'<p class="lmhint">Tap a label on the model for its handout notes.</p>':'';
  if(mv.id==='viewerQ')return;
  (LABELS[file]||[]).forEach((l,i)=>{
   const b=document.createElement('button');
@@ -339,6 +556,7 @@ function renderHotspots(mv,file){
   b.dataset.position=l.position;b.dataset.visibilityAttribute='visible';
   b.setAttribute('aria-label',l.name);
   const s=document.createElement('span');s.textContent=l.name;b.appendChild(s);
+  b.addEventListener('click',e=>{if(editing)return;e.stopPropagation();showLM(mv,l.name,b)});
   mv.appendChild(b);
  });
 }
@@ -363,7 +581,7 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 function renderInfo(file,infoId,active){
  const info=toothInfo[file],box=$(infoId),keys=Object.keys(info);
  const cur=keys.includes(active)?active:keys[0];box.dataset.sec=cur;
- box.innerHTML=`<div class="secs" role="tablist">${keys.map(k=>`<button aria-pressed="${k===cur}" data-sec="${esc(k)}">${esc(k)}</button>`).join('')}</div><div class="sectext">${esc(info[cur])}</div>`;
+ box.innerHTML=`<div class="secs" role="tablist">${keys.map(k=>`<button aria-pressed="${k===cur}" data-sec="${esc(k)}">${esc(k)}</button>`).join('')}</div><div class="sectext">${info[cur]}</div>`;
  box.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>renderInfo(file,infoId,b.dataset.sec));
 }
 
@@ -385,20 +603,59 @@ function pick(side,file){
  if(editing&&side==='A')renderLabelList();
 }
 buildDD('A');buildDD('B');
+document.querySelectorAll('.views').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const mv=$(g.dataset.mv),o=mv.getCameraOrbit(),th=o.theta*180/Math.PI;
+ const phi={side:80,occlusal:0.5,apical:179.5}[b.dataset.view];
+ mv.removeAttribute('auto-rotate');mv.cameraOrbit=`${th}deg ${phi}deg auto`;
+ g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ mv.classList.toggle('topview',b.dataset.view!=='side');
+}));
 document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const s=$(b.dataset.stage),on=!s.classList.contains('show-labels');s.classList.toggle('show-labels',on);s.classList.toggle('no-labels',!on);b.setAttribute('aria-pressed',on)});
 
 function moveBar(){const t=document.querySelector('[data-tab][aria-selected=true]'),p=$('bar');p.style.width=t.offsetWidth+'px';p.style.transform=`translateX(${t.offsetLeft}px)`}
 function showTab(name){
  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===name));moveBar();
- ['compare','quiz','about'].forEach(id=>{const el=$(id);el.hidden=id!==name;if(!el.hidden){el.classList.remove('reveal');void el.offsetWidth;el.classList.add('reveal')}});
+ ['compare','occlusion','quiz','about'].forEach(id=>{const el=$(id);el.hidden=id!==name;if(!el.hidden){el.classList.remove('reveal');void el.offsetWidth;el.classList.add('reveal')}});
  if(name==='quiz'&&!quiz.current)newQuestion();
+ if(name!=='quiz')stopTimer();
  scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 document.querySelector('[data-go]').onclick=()=>showTab('compare');
 addEventListener('resize',moveBar);document.fonts&&document.fonts.ready.then(moveBar);moveBar();
 
-const quiz={score:0,total:0,streak:0,best:store.get('molarBest',0),current:null};
+
+function toothPath(x,w,cusps,upper,Y){
+ const H=88,dir=upper?1:-1,cy=Y-dir*H;let d=`M${x+7} ${cy} Q${x-2} ${cy+dir*30} ${x} ${Y-dir*18}`;let cx=x;
+ cusps.forEach(cw=>{const mid=cx+cw/2,end=cx+cw;d+=` Q${cx+cw*.12} ${Y} ${mid} ${Y} Q${end-cw*.12} ${Y} ${end} ${Y-dir*13}`;cx=end});
+ d+=` Q${x+w+2} ${cy+dir*30} ${x+w-7} ${cy} Q${x+w/2} ${cy-dir*8} ${x+7} ${cy}Z`;return d;
+}
+function rootsPath(x,w,n,upper,Y){
+ const dir=upper?1:-1,cy=Y-dir*88,L=70;let d='';
+ const sp=n===1?[[x+w*.3,x+w*.7]]:n===2?[[x+w*.08,x+w*.42],[x+w*.58,x+w*.92]]:[[x+w*.06,x+w*.36],[x+w*.38,x+w*.62],[x+w*.64,x+w*.94]];
+ sp.forEach(([a,b])=>{const m=(a+b)/2;d+=`M${a} ${cy} Q${a+2} ${cy-dir*L*.7} ${m} ${cy-dir*L} Q${b-2} ${cy-dir*L*.7} ${b} ${cy}Z `});return d;
+}
+function drawOcc(){
+ const U=196,Lo=200,L0=300,U0=L0-5;
+ const up=[[U0-104,100,[48,52],'Upper 7',3],[U0,100,[45,55],'Upper 6',3],[U0+104,72,[72],'Upper 5',1]];
+ const lo=[[L0-108,104,[50,54],'Lower 7',2],[L0,110,[30,38,42],'Lower 6',2],[L0+114,72,[72],'Lower 5',1]];
+ const g=(arr,upper,Y)=>arr.map(([x,w,c,n,r])=>`<path class="root" d="${rootsPath(x,w,r,upper,Y)}"/><path class="tooth" d="${toothPath(x,w,c,upper,Y)}"/><text class="tl" x="${x+w/2}" y="${upper?Y-58:Y+72}" text-anchor="middle">${n}</text>`).join('');
+ const grooveX=L0+68,cuspX=U0+73;
+ $('occSvg').innerHTML=`<g transform="translate(-18,0)"><g id="lowerArch">${g(lo,false,Lo)}<line class="groove" x1="${grooveX}" y1="${Lo+13}" x2="${grooveX}" y2="${Lo+48}"/></g>${g(up,true,U)}<line class="guide" x1="${cuspX}" y1="${U-34}" x2="${cuspX}" y2="${Lo+60}"/><circle class="cuspdot" cx="${cuspX}" cy="${U-2}" r="5.5"/></g><text class="tl" x="538" y="392" text-anchor="end">mesial →</text><text class="tl" x="102" y="392">← distal</text>`;
+}
+const OCC={1:["0","Class I: the mesiobuccal cusp of the upper 6 lines up with the mesiobuccal groove of the lower 6. The normal (orthognathic) relation."],
+2:["-38","Class II: the mandible sits back, so the lower 6's groove is posterior (distal) to the upper mesiobuccal cusp. Retrognathic."],
+3:["38","Class III: the mandible sits forward, so the lower 6's groove is anterior (mesial) to the upper mesiobuccal cusp. Prognathic."]};
+function setOcc(c){
+ $('occModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===String(c)));
+ const la=$('lowerArch');if(la)la.style.transform=`translateX(${OCC[c][0]}px)`;
+ const st=$('occState');st.textContent=OCC[c][1];st.style.animation='none';void st.offsetWidth;st.style.animation='';
+}
+drawOcc();setOcc(1);
+$('occModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setOcc(+b.dataset.c));
+
+const ROUND=10;
+const quiz={score:0,total:0,streak:0,best:store.get('molarBest',0),current:null,n:0,rs:0,miss:[]};
 function setNum(id,v){const el=$(id);v=String(v);if(el.textContent!==v)el.textContent=v}
 function paintStats(){
  setNum('qScore',`${quiz.score}/${quiz.total}`);setNum('qStreak',quiz.streak);setNum('qBest',quiz.best);
@@ -406,12 +663,103 @@ function paintStats(){
  $('qStreakWrap').classList.toggle('hot',quiz.streak>=3);
 }
 paintStats();
+
+let MODE='quick';
+const SPOT_N=10,SPOT_T=30,MAIN=TEETH.filter(t=>t.quiz&&!t.file.includes('carabelli'));
+const spot={n:0,pts:0,miss:[],timer:null,left:0,step:0,t:null,times:[],start:0};
+function stopTimer(){clearInterval(spot.timer);spot.timer=null}
+function spotName(t){return t.file.includes('carabelli')?'Maxillary First Molar':t.name}
+function paintTimer(){
+ $('qProg').innerHTML=`Station ${spot.n} of ${SPOT_N} · <b>0:${String(Math.max(0,spot.left)).padStart(2,'0')}</b><div class="timer${spot.left<=8?' low':''}"><i style="width:${spot.left/SPOT_T*100}%"></i></div>`;
+}
+function spotOrient(mv){
+ const ph=[80,80,40,130,0.5,179.5][Math.floor(Math.random()*6)],th=Math.floor(Math.random()*360);
+ mv.removeAttribute('auto-rotate');mv._spotOrbit=`${th}deg ${ph}deg auto`;
+ if(mv.getAttribute('src')&&!mv.classList.contains('swapping')){mv.cameraOrbit=mv._spotOrbit;mv._spotOrbit=null}
+}
+function spotStation(){
+ stopTimer();
+ if(spot.n>=SPOT_N)return spotSummary();
+ $('qSummary').innerHTML='';$('qText').hidden=false;$('qOpts').hidden=false;document.querySelector('#quiz figure').hidden=false;
+ spot.n++;spot.step=1;spot.left=SPOT_T;spot.start=Date.now();
+ const pool=TEETH.filter(t=>t.quiz);let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(spot.t&&t.file===spot.t.file);spot.t=t;
+ const mv=$('viewerQ');setModel(mv,t.file,$('barQ'));spotOrient(mv);
+ const ans=spotName(t),opts=shuffle([ans,...shuffle(MAIN.map(x=>x.name).filter(n=>n!==ans)).slice(0,3)]);
+ spotAsk('Station '+spot.n+': name the tooth',`Identify this molar.`,opts,ans);
+ paintTimer();
+ spot.timer=setInterval(()=>{spot.left--;paintTimer();if(spot.left<=0){stopTimer();spotTimeout()}},1000);
+}
+function spotAsk(step,q,opts,ans){
+ quiz.current={answer:ans,q,step,done:false};
+ const qt=$('qText');qt.innerHTML=`<div class="qstep">${esc(step)}</div>${esc(q)}`;qt.style.animation='none';void qt.offsetWidth;qt.style.animation='';
+ $('qExplain').innerHTML='';$('qNext').hidden=true;
+ $('qOpts').innerHTML=opts.map((o,i)=>`<button style="--i:${i}" data-v="${esc(o)}"><span class="key">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('');
+ $('qOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>answerQ(b));
+}
+function spotFollow(){
+ const t=spot.t,keys=shuffle(Object.keys(QFIELDS).filter(k=>QFIELDS[k].val[t.file]));const f=QFIELDS[keys[0]],ans=f.val[t.file];
+ const others=shuffle([...new Set([...Object.values(f.val),...f.extra])].filter(v=>v!==ans)).slice(0,3);
+ spot.step=2;spotAsk('Station '+spot.n+': one more point',f.q,shuffle([ans,...others]),ans);
+}
+function spotMark(btn){
+ const c=quiz.current;if(c.done)return null;c.done=true;
+ const ok=!!btn&&btn.dataset.v===c.answer;
+ $('qOpts').querySelectorAll('button').forEach(b=>{if(b.dataset.v===c.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim');b.disabled=true});
+ if(ok)spot.pts++;else spot.miss.push({q:c.q,a:c.answer,t:spotName(spot.t)});
+ return ok;
+}
+function spotEnd(msg){
+ stopTimer();spot.times.push((Date.now()-spot.start)/1000);
+ $('qExplain').innerHTML=msg;
+ $('qNext').innerHTML=(spot.n>=SPOT_N?'See results':'Next station')+' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+ $('qNext').hidden=false;$('qNext').focus({preventScroll:true});
+}
+function spotAnswer(btn){
+ const ok=spotMark(btn);if(ok===null)return;
+ if(spot.step===1){
+  $('qExplain').innerHTML=esc(ok?'Correct.':`It's the ${spotName(spot.t)}.`);
+  setTimeout(()=>{if(spot.step===1&&quiz.current.done&&spot.timer)spotFollow()},900);
+ }else spotEnd(esc((ok?'Correct. ':'Not quite. ')+`${spotName(spot.t)}: ${quiz.current.answer}.`));
+}
+function spotTimeout(){
+ if(!quiz.current.done)spotMark(null);
+ if(spot.step===1){spot.miss.push({q:'Station '+spot.n+' follow-up (time ran out)',a:'—',t:spotName(spot.t)})}
+ spotEnd(`<b>Time's up.</b> That was the ${esc(spotName(spot.t))}.`);
+}
+function spotSummary(){
+ stopTimer();const pts=spot.pts,max=SPOT_N*2,avg=spot.times.length?Math.round(spot.times.reduce((a,b)=>a+b,0)/spot.times.length):0;
+ const best=store.get('molarSpotBest',0);if(pts>best)store.set('molarSpotBest',pts);
+ $('qProg').textContent='Spotter complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
+ const miss=spot.miss.filter(m=>m.a!=='—');
+ $('qSummary').innerHTML=`<div class="summary"><h3>${pts} out of ${max}</h3><p class="note">Average ${avg} s per station · best ever ${Math.max(pts,best)}/${max}. ${pts===max?'<span class="perfect">A perfect run.</span>':pts>=15?'Exam-ready on molars.':'Run it again after revising the misses below.'}</p>${miss.length?`<ol>${miss.map(m=>`<li>${esc(m.q)}${/^Identify/.test(m.q)?'':` <span class="note">(${esc(m.t)})</span>`}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
+ spot.n=0;spot.pts=0;spot.miss=[];spot.times=[];quiz.n=0;
+ $('qNext').innerHTML='Start a new run <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';$('qNext').hidden=false;
+}
+function setMode(m){
+ MODE=m;stopTimer();
+ $('quizModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+ document.querySelector('#quiz .qmeta').hidden=m==='spot';document.querySelector('#quiz .accbar').hidden=m==='spot';
+ const mv=$('viewerQ');if(m==='quick'){mv.setAttribute('auto-rotate','');mv._spotOrbit=null}
+ quiz.n=0;quiz.rs=0;quiz.miss=[];spot.n=0;spot.pts=0;spot.miss=[];spot.times=[];
+ newQuestion();
+}
+$('quizModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 function newQuestion(){
+ if(MODE==='spot')return spotStation();
+ if(quiz.n>=ROUND)return showSummary();
+ $('qSummary').innerHTML='';$('qText').hidden=false;$('qOpts').hidden=false;document.querySelector('#quiz figure').hidden=false;
+ quiz.n++;$('qProg').textContent=`Question ${quiz.n} of ${ROUND}`;
  const pool=TEETH.filter(t=>t.quiz);
  let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(quiz.last&&t.file===quiz.last&&pool.length>1);quiz.last=t.file;
- const kind=Math.random()<.5?'name':shuffle(Object.keys(QFIELDS))[0];
+ const r=Math.random(),kind=r<.4?'name':r<.65?'feature':shuffle(Object.keys(QFIELDS))[0];
  let q,answer,opts,explain;
- if(kind==='name'){
+ const feat=kind==='feature'&&(()=>{for(const k of shuffle(['outline','grooves','cusps','roots'])){const v=FACTS[t.file][k];if(pool.filter(x=>FACTS[x.file][k]===v).length===1)return [k,v]}return null})();
+ if(feat){
+  const [k,v]=feat,lab=ROWS.find(x=>x[0]===k)[1];
+  q=`Which molar matches this? ${lab}: ${v.charAt(0).toLowerCase()+v.slice(1)}.`;answer=t.name;
+  opts=shuffle([t.name,...shuffle(pool.filter(x=>x!==t)).slice(0,3).map(x=>x.name)]);
+  explain=`That's the ${t.name}. The model shown is the answer.`;
+ }else if(kind==='name'||kind==='feature'){
   q='Which tooth is this?';answer=t.name;
   const same=shuffle(pool.filter(x=>x!==t&&x.upper===t.upper)),other=shuffle(pool.filter(x=>x!==t&&x.upper!==t.upper));
   opts=shuffle([t.name,...[...same,...other].slice(0,3).map(x=>x.name)]);
@@ -421,7 +769,7 @@ function newQuestion(){
   const others=shuffle([...new Set([...Object.values(f.val),...f.extra])].filter(v=>v!==answer)).slice(0,3);
   opts=shuffle([answer,...others]);explain=`This is the ${t.name}. Answer: ${answer}.`;
  }
- quiz.current={answer,explain};
+ quiz.current={answer,explain,q};quiz.tooth=t.name;
  setModel($('viewerQ'),t.file,$('barQ'));
  const qt=$('qText');qt.textContent=q;qt.style.animation='none';void qt.offsetWidth;qt.style.animation='';
  $('qExplain').innerHTML='';$('qNext').hidden=true;
@@ -429,9 +777,11 @@ function newQuestion(){
  $('qOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>answerQ(b));
 }
 function answerQ(btn){
+ if(MODE==='spot')return spotAnswer(btn);
  const c=quiz.current;if(c.done)return;c.done=true;
  const ok=btn.dataset.v===c.answer;
  quiz.total++;
+ quiz.rs+=ok?1:0;if(!ok)quiz.miss.push({q:c.q,a:c.answer,t:quiz.tooth});
  if(ok){quiz.score++;quiz.streak++;if(quiz.streak>quiz.best){quiz.best=quiz.streak;store.set('molarBest',quiz.best)}}else quiz.streak=0;
  $('qOpts').querySelectorAll('button').forEach(b=>{if(b.dataset.v===c.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim');b.disabled=true});
  const ms=ok&&[3,5,10,15,20].includes(quiz.streak)?` <span class="milestone">${quiz.streak} in a row.</span>`:'';
@@ -439,8 +789,15 @@ function answerQ(btn){
  paintStats();
  $('qNext').hidden=false;$('qNext').focus({preventScroll:true});
 }
-$('qNext').onclick=newQuestion;
-document.addEventListener('keydown',e=>{if($('quiz').hidden||e.target.closest('.dd'))return;const i='abcd'.indexOf(e.key.toLowerCase());const bs=$('qOpts').querySelectorAll('button');if(i>=0&&bs[i]&&!bs[i].disabled)answerQ(bs[i]);else if(e.key==='Enter'&&!$('qNext').hidden&&document.activeElement!==$('qNext'))newQuestion()});
+function showSummary(){
+ const n=ROUND,r=quiz.rs;
+ $('qProg').textContent='Round complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
+ $('qSummary').innerHTML=`<div class="summary"><h3>${r} out of ${n}</h3><p class="note">${r===n?'<span class="perfect">A perfect round.</span>':r>=7?'Solid. Review the ones you missed below.':'Worth another round. Here is what to revise.'}</p>${quiz.miss.length?`<ol>${quiz.miss.map(m=>`<li>${esc(m.q)}${m.t&&!/Which (tooth|molar)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
+ quiz.n=0;quiz.rs=0;quiz.miss=[];
+ $('qNext').innerHTML='Start a new round <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';$('qNext').hidden=false;
+}
+$('qNext').onclick=()=>{if($('qText').hidden){$('qNext').innerHTML='Next question <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}newQuestion()};
+document.addEventListener('keydown',e=>{if($('quiz').hidden||e.target.closest('.dd'))return;const i='abcd'.indexOf(e.key.toLowerCase());const bs=$('qOpts').querySelectorAll('button');if(i>=0&&bs[i]&&!bs[i].disabled)answerQ(bs[i]);else if(e.key==='Enter'&&!$('qNext').hidden&&document.activeElement!==$('qNext'))$('qNext').click()});
 
 function renderLabelList(){
  const f=sel.A,list=LABELS[f]||[];
