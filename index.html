@@ -99,6 +99,16 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .occ h1 em{font-style:italic;color:var(--mute)}
 .occ h3{font:500 24px Newsreader,Georgia,serif;margin:34px 0 8px}
 .occ p,.occ li{color:var(--ink2)}
+.occgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:stretch;margin:18px 0 6px}
+.occgrid .occfig{margin:0;max-width:none}
+.prof{display:flex;flex-direction:column;justify-content:center}
+.prof .face{fill:var(--paper);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.prof .pline{stroke:var(--acc);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.prof .pdot{fill:var(--acc)}
+.prof .feat{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round}
+.prof .pt{font:500 11px Inter,sans-serif;fill:var(--mute)}
+.proflab{text-align:center;font:italic 17px Newsreader,Georgia,serif;color:var(--ink);padding:2px 0 6px}
+@media(max-width:700px){.occgrid{grid-template-columns:1fr}.prof svg{max-width:260px;margin:0 auto}}
 .occfig{background:var(--plate);border-radius:14px;padding:16px 12px 8px;margin:18px 0 6px;max-width:600px}
 .occfig svg{width:100%;height:auto;display:block}
 .occfig .tooth{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
@@ -236,10 +246,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <h1>The first molars, <em>in occlusion.</em></h1>
 <p class="lede">The first permanent molars are the <b>key of occlusion</b>. Angle's classification reads the bite from one relationship: where the mesiobuccal cusp of the upper 6 sits against the buccal groove of the lower 6.</p>
 <div class="modes" id="occModes" role="group" aria-label="Angle class"><button data-c="1" aria-pressed="true">Class I</button><button data-c="2" aria-pressed="false">Class II</button><button data-c="3" aria-pressed="false">Class III</button></div>
-<div class="occfig"><svg id="occSvg" viewBox="95 32 450 368" role="img" aria-label="Buccal view of the upper and lower first molars in occlusion"></svg></div>
+<div class="occgrid"><div class="occfig"><svg id="occSvg" viewBox="95 32 450 368" role="img" aria-label="Buccal view of the upper and lower first molars in occlusion"></svg></div>
+<div class="occfig prof"><svg id="profSvg" viewBox="40 20 240 330" role="img" aria-label="Side profile for the selected Angle class"></svg><div class="proflab" id="profLab"></div></div></div>
 <div class="legend"><span><i></i>Mesiobuccal cusp of the upper 6</span><span><i class="g"></i>Mesiobuccal groove of the lower 6</span></div>
 <p class="occstate" id="occState"></p>
-<p class="small">Schematic buccal view of the right side, mesial (front) to the right. Shapes are simplified, and the shift between classes is shown as one cusp width.</p>
+<p class="small">Schematic buccal view of the right side, mesial (front) to the right. Shapes are simplified, and the shift between classes is shown as one cusp width. The profiles show the typical facial pattern for each class. Angle's classes describe how the molars meet, and the face doesn't always match: a Class II bite can come with a fairly normal profile.</p>
 <h3>Angle's classes</h3>
 <div class="cls">
 <div><b>Class I</b>Orthognathic, the normal relation. The upper 6 sits slightly posterior to the lower 6, its mesiobuccal cusp in line with the mesiobuccal groove of the lower 6.</div>
@@ -646,7 +657,31 @@ function drawOcc(){
 const OCC={1:["0","Class I: the mesiobuccal cusp of the upper 6 lines up with the mesiobuccal groove of the lower 6. The normal (orthognathic) relation."],
 2:["-38","Class II: the mandible sits back, so the lower 6's groove is posterior (distal) to the upper mesiobuccal cusp. Retrognathic."],
 3:["38","Class III: the mandible sits forward, so the lower 6's groove is anterior (mesial) to the upper mesiobuccal cusp. Prognathic."]};
+
+const PROF={1:{ul:[230,226],ll:[227,250],lf:[215,266],pg:[223,287],me:[209,309],lab:'Straight profile · orthognathic'},
+2:{ul:[233,226],ll:[221,253],lf:[203,267],pg:[200,285],me:[186,305],lab:'Convex profile · retrognathic'},
+3:{ul:[226,227],ll:[237,250],lf:[231,267],pg:[244,291],me:[228,313],lab:'Concave profile · prognathic'}};
+function profPts(p){return [[178,30],[206,68],[220,118],[214,139],[231,164],[250,188],[237,200],[222,204],p.ul,[222,237],p.ll,p.lf,p.pg,p.me,[178,322],[172,372],[84,372],[80,300],[62,200],[92,52]]}
+function crPath(P){let d=`M${P[0][0]} ${P[0][1]}`;const n=P.length;for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+ d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]} ${p2[1]}`}return d+'Z'}
+let profCur=JSON.parse(JSON.stringify(PROF[1])),profRaf=0;
+function drawProf(p){
+ const G=[220,118],Sn=[222,204],Pg=p.pg;
+ $('profSvg').innerHTML=`<path class="face" d="${crPath(profPts(p))}"/><path class="feat" d="M190 142 q8 -5 16 0"/><path class="feat" d="M104 150 q-10 22 4 40 q10 4 12 -10"/>
+ <polyline class="pline" points="${G} ${Sn} ${Pg}"/><circle class="pdot" cx="${G[0]}" cy="${G[1]}" r="3.5"/><circle class="pdot" cx="${Sn[0]}" cy="${Sn[1]}" r="3.5"/><circle class="pdot" cx="${Pg[0]}" cy="${Pg[1]}" r="3.5"/>
+ <text class="pt" x="${G[0]-9}" y="${G[1]+4}" text-anchor="end">Glabella</text><text class="pt" x="${Sn[0]-12}" y="${Sn[1]+2}" text-anchor="end">Subnasale</text><text class="pt" x="${Pg[0]-10}" y="${Pg[1]+4}" text-anchor="end">Chin</text>`;
+}
+function setProf(c){
+ const to=PROF[c],from=JSON.parse(JSON.stringify(profCur)),t0=performance.now();cancelAnimationFrame(profRaf);
+ $('profLab').textContent=to.lab;
+ const step=now=>{let k=Math.min(1,(now-t0)/800);k=1-Math.pow(1-k,3);
+  ['ul','ll','lf','pg','me'].forEach(key=>profCur[key]=[from[key][0]+(to[key][0]-from[key][0])*k,from[key][1]+(to[key][1]-from[key][1])*k].map(v=>+v.toFixed(1)));
+  drawProf(profCur);if(k<1)profRaf=requestAnimationFrame(step)};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(profCur,JSON.parse(JSON.stringify(to)));drawProf(profCur)}else profRaf=requestAnimationFrame(step);
+}
+drawProf(profCur);
 function setOcc(c){
+ setProf(c);
  $('occModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===String(c)));
  const la=$('lowerArch');if(la)la.style.transform=`translateX(${OCC[c][0]}px)`;
  const st=$('occState');st.textContent=OCC[c][1];st.style.animation='none';void st.offsetWidth;st.style.animation='';
