@@ -77,7 +77,7 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .num td{font:500 18px Newsreader,Georgia,serif;color:var(--ink)}
 .pal{font-family:ui-monospace,Menlo,monospace;font-size:17px}
 .asp{margin:0}.asp dt{font:italic 500 16px Newsreader,Georgia,serif;color:var(--ink);margin-top:10px}.asp dt:first-child{margin-top:0}.asp dd{margin:2px 0 0}
-.chk{list-style:none;padding:0;margin:0 0 10px}.chk li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--rule)}
+.chk{list-style:none;padding:0;margin:0 0 10px;overflow:hidden}.chk li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--rule)}
 .chk li:before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
 .plain{padding-left:18px;margin:0 0 10px}.plain li{margin-bottom:6px}
 .small{font-size:13px;color:var(--mute);line-height:1.55}
@@ -127,6 +127,42 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .cls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
 .cls div{border:1px solid var(--rule);border-radius:10px;padding:12px 14px}.cls b{display:block;font:500 17px Newsreader,Georgia,serif;color:var(--ink);margin-bottom:4px}
 @media(max-width:620px){.cls{grid-template-columns:1fr}}
+.skfig,.archfig,.chrfig{margin:4px 0 14px}
+.sectext::after{content:"";display:block;clear:both}
+.skfig{float:right;width:210px;margin:0 0 10px 16px}
+.skfig svg,.archfig svg,.chrfig svg{width:100%;height:auto;display:block}
+.archfig{max-width:360px}.chrfig{max-width:470px}
+.skfig figcaption,.archfig figcaption{font:italic 12.5px/1.4 Newsreader,Georgia,serif;color:var(--mute);margin-top:4px}
+.sko{fill:var(--plate);stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}
+.skg{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.skr{stroke:var(--acc);stroke-width:7;stroke-linecap:round;opacity:.22;fill:none}
+.skc{fill:var(--plate);stroke:var(--ink);stroke-width:1.3}
+.skd{fill:var(--acc)}
+.skt{font:600 9px Inter,sans-serif;fill:var(--ink2)}
+.skn{font:italic 10.5px Newsreader,Georgia,serif;fill:var(--mute)}
+.skc2{font:italic 11px Newsreader,Georgia,serif;fill:var(--mute)}
+.ska{font:600 10px Inter,sans-serif;fill:var(--mute)}
+.at{fill:var(--paper);stroke:var(--ink);stroke-width:1;opacity:.75;transition:fill .3s}
+.at.on{fill:var(--acc);stroke:var(--acc);opacity:1}
+.an{font:500 7.5px Inter,sans-serif;fill:var(--mute)}.an.on{font-size:10px;font-weight:700;fill:var(--acc)}
+.mid{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4}
+.trk{stroke:var(--rule);stroke-width:1.2}
+.tk{stroke:var(--mute);stroke-width:1}
+.bar{stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.dot{fill:var(--acc)}
+.outline .mini{width:34px;height:30px;flex:none}
+.hero-sk{margin:0 0 6px -6px;max-width:230px}
+.hero-sk svg{width:100%;height:auto;display:block}
+.hero-sk .hs{animation:draw 1.6s var(--ease) both}
+.hero-sk .sko{fill:var(--plate)}
+.hero-sk .hatch{stroke:var(--ink);stroke-width:.8;opacity:.35;fill:none;stroke-linecap:round}
+.hero-sk .lead{stroke:var(--mute);stroke-width:.8;fill:none}
+@keyframes draw{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.glyph{width:30px;height:38px;float:right;margin:2px 0 0 10px}
+.glyph path{fill:var(--plate);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.glyph .cej{fill:none;stroke-width:1.4;opacity:.6}
+.divider{margin:6px 0 22px;max-width:420px}.divider svg{width:100%;height:auto;display:block}
+.divider .dl{fill:none;stroke:var(--rule);stroke-width:1.4}.divider .dg{fill:var(--plate);stroke:var(--mute);stroke-width:1.1}
+@media(max-width:560px){.skfig{float:none;width:220px;margin:0 auto 12px}}
 figcaption{font:italic 15px/1.45 Newsreader,Georgia,serif;color:var(--ink2);margin:10px 2px 0}
 figcaption b{font-style:normal;font-weight:600}
 .hotspot{display:block;width:9px;height:9px;border-radius:50%;border:2px solid var(--paper);background:var(--acc);padding:0;cursor:pointer;position:relative;box-shadow:0 0 0 1px var(--acc);transition:opacity .3s}
@@ -154,6 +190,7 @@ tbody tr.differs th::after{content:" ≠";font-weight:600}
 .outline{display:flex;align-items:center;gap:10px}
 .outline svg{flex:none;width:34px;height:34px}
 .outline svg path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.outline .mini path.sko{fill:var(--plate);stroke-width:1.4}.outline .mini path.skg{stroke-width:1;opacity:.7}.outline .mini .skc{fill:var(--plate);stroke:var(--ink);stroke-width:1}
 .quiz{max-width:620px;margin:0 auto;padding-top:34px}
 .qmeta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;color:var(--mute);font-size:14px}
 .qmeta b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
@@ -220,7 +257,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <main>
 <section id="compare">
 <div class="intro reveal">
-<h1>The permanent molars, <em>in three dimensions.</em></h1>
+<div><figure class="hero-sk" aria-hidden="true"><svg viewBox="0 0 230 138"><g class="hs"><path class="sko" d="M58 22 Q62 10 74 13 Q84 20 94 14 Q104 8 114 15 Q124 20 132 12 Q146 10 148 26 Q154 50 146 62 Q143 68 140 70 L134 122 Q131 134 125 124 L116 86 Q110 78 104 86 L96 128 Q92 140 86 128 L80 72 Q76 68 72 64 Q54 50 58 22Z"/><path class="skg" d="M64 62 Q100 78 144 62"/><path class="hatch" d="M68 30 l8 8 M72 26 l12 12 M118 24 l12 12 M124 22 l10 10 M120 92 l6 6 M118 100 l6 6 M88 96 l5 5 M86 104 l5 5"/></g><text class="skn" x="160" y="40">crown</text><path class="lead" d="M158 37 Q150 36 146 34"/><text class="skn" x="160" y="70">cervical line</text><path class="lead" d="M158 67 Q152 66 146 64"/><text class="skn" x="160" y="112">roots</text><path class="lead" d="M158 109 Q148 108 136 104"/></svg></figure><h1>The permanent molars, <em>in three dimensions.</em></h1></div>
 <div><p class="lede">Pick any two molars, turn them in your hand, and see exactly how they differ. Built for dental students revising tooth morphology.</p><div class="by">By Abdelrahman Khaled · Faculty of Dentistry, The British University in Egypt</div></div>
 </div>
 <div class="plates">
@@ -284,6 +321,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 
 <section id="about" class="about" hidden>
 <h2>About Molar Atlas</h2>
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 400 24"><path d="M0 12 Q50 6 100 12 T200 12" class="dl"/><path d="M192 4 Q194 0 198 1 Q200 3 202 1 Q206 0 208 4 Q210 10 207 13 L205 21 Q204 23 203 21 L201 15 Q200 14 199 15 L197 21 Q196 23 195 21 L193 13 Q190 10 192 4Z" class="dg"/><path d="M200 12 Q250 18 300 12 T400 12" class="dl"/></svg></div>
 <p>Molar Atlas began as a dental anatomy assignment in my first year at the Faculty of Dentistry, The British University in Egypt: a comparison of the permanent molars. Instead of a written report, I built an interactive tool, and I've kept improving it since.</p>
 <p>It is free to use and made for revision: compare two molars side by side, check their key differences, and test yourself in the quiz.</p>
 <h3>How to use it</h3>
@@ -473,6 +511,86 @@ const FACTS={
 }
 };
 
+
+/* ---------- hand-drawn figures ---------- */
+const BASE=f=>f&&f.startsWith('maxillary_first')?'maxillary_first_molar.glb':f;
+function smooth(P){let d=`M${P[0][0]} ${P[0][1]}`;const n=P.length;for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+ d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]} ${p2[1]}`}return d+'Z'}
+const pl=pts=>'M'+pts.map(p=>p.join(' ')).join(' L');
+/* occlusal sketches: buccal at top, mesial to the right */
+const SK={
+"maxillary_first_molar.glb":{o:[[32,40],[70,30],[112,30],[104,80],[100,124],[60,130],[20,128],[24,84]],
+ c:{MB:[96,48],DB:[46,50],ML:[86,106],DL:[36,110]},
+ g:[[[66,76],[64,31]],[[66,76],[100,60]],[[44,88],[40,104],[52,128]],[[66,76],[50,86],[44,88]]],
+ ridge:[[86,106],[46,50]],extra:'<ellipse class="skc" cx="104" cy="128" rx="9" ry="6"/>',
+ notes:[[116,136,'Carabelli','start'],[2,150,'shaded: oblique ridge','start']]},
+"maxillary_second_molar.glb":{o:[[30,42],[72,30],[116,28],[106,80],[96,122],[58,126],[28,116],[26,80]],
+ c:{MB:[98,46],DB:[46,50],ML:[82,104],DL:[40,104]},
+ g:[[[64,76],[60,31]],[[64,76],[100,60]],[[44,86],[44,100],[50,122]],[[64,76],[44,86]],[[78,62],[84,52]],[[52,96],[60,104]]],
+ ridge:[[82,104],[46,50]],notes:[[2,140,'DL cusp reduced, no Carabelli']]},
+"maxillary_third_molar.glb":{o:[[24,44],[68,30],[116,34],[118,70],[92,118],[70,132],[46,118],[22,76]],
+ c:{MB:[96,50],DB:[44,52],ML:[72,108]},
+ g:[[[70,72],[66,33]],[[70,72],[98,66]],[[70,72],[48,76]],[[60,60],[54,66]],[[84,84],[90,92]],[[58,88],[64,96]],[[82,58],[88,52]]],
+ notes:[[2,140,'heart-shaped, 3 cusps, wrinkled']]},
+"mandibular_first_molar.glb":{o:[[20,62],[38,32],[100,24],[140,38],[146,92],[126,120],[52,124],[22,100]],
+ c:{MB:[120,44],DB:[80,38],D:[36,56],ML:[118,104],DL:[66,108]},
+ g:[[[134,76],[112,70],[96,80],[76,70],[56,78],[32,76]],[[100,74],[100,27]],[[56,78],[54,38]],[[86,75],[88,122]]],
+ notes:[[2,140,'5 cusps, zigzag central groove']]},
+"mandibular_second_molar.glb":{o:[[22,34],[80,28],[138,32],[142,76],[138,120],[80,124],[24,118],[20,76]],
+ c:{MB:[112,50],DB:[50,50],ML:[112,102],DL:[50,102]},
+ g:[[[28,76],[134,76]],[[80,76],[80,29]],[[80,76],[80,123]],[[104,76],[112,68]],[[56,76],[48,84]]],
+ notes:[[2,140,'4 cusps, cross-shaped']]},
+"mandibular_third_molar.glb":{o:[[26,38],[80,30],[132,36],[136,78],[128,116],[78,122],[30,114],[24,78]],
+ c:{MB:[108,52],DB:[54,52],ML:[106,100],DL:[54,100]},
+ g:[[[32,78],[44,74],[60,80],[80,76],[100,80],[128,76]],[[80,76],[78,31]],[[80,76],[82,121]],[[60,80],[54,90]],[[100,80],[108,88]],[[64,64],[70,58]],[[96,64],[92,58]],[[44,74],[40,66]],[[116,80],[120,90]]],
+ notes:[[2,140,'variable, many supplemental grooves']]}
+};
+function sketch(file,mini){
+ const k=SK[BASE(file)];if(!k)return '';
+ const grooves=k.g.map(g=>`<path class="skg" d="${pl(g)}"/>`).join('');
+ if(mini)return `<svg class="mini" viewBox="10 18 140 120" aria-hidden="true"><path class="sko" d="${smooth(k.o)}"/>${(k.extra||'')}${grooves}</svg>`;
+ const cusps=Object.entries(k.c).map(([n,[x,y]])=>`<circle class="skd" cx="${x}" cy="${y}" r="2.4"/><text class="skt" x="${x}" y="${y-6}" text-anchor="middle">${n}</text>`).join('');
+ const ridge=k.ridge?`<path class="skr" d="${pl(k.ridge)}"/>`:'';
+ const notes=(k.notes||[]).map(([x,y,t,an])=>`<text class="skn" x="${x}" y="${y}" text-anchor="${an||'start'}">${t}</text>`).join('');
+ return `<figure class="skfig"><svg viewBox="-4 6 166 150" role="img" aria-label="Occlusal sketch"><path class="sko" d="${smooth(k.o)}"/>${k.extra||''}${ridge}${grooves}${cusps}${notes}
+ <text class="ska" x="80" y="18" text-anchor="middle">B</text><text class="ska" x="152" y="80">M</text><text class="ska" x="2" y="80">D</text></svg><figcaption>Occlusal view, buccal at the top, mesial to the right. Schematic.</figcaption></figure>`;
+}
+/* arch chart */
+function archChart(file){
+ const t=byFile(BASE(file));if(!t)return '';const n=+({first:6,second:7,third:8}[t.file.split('_')[1]]),up=t.upper;
+ const W=[8.5,6.5,7.5,7,6.5,10,9,8.5],D=[6,6,7.5,8,8,10,10,9.5];
+ const arch=(upper)=>{const cy=upper?150:158,rx=upper?118:110,ry=upper?112:104,sc=2.45;
+  const P=tt=>[160-rx*Math.sin(tt),upper?cy-ry*Math.cos(tt):cy+ry*Math.cos(tt)];
+  const samples=[];let L=0,prev=P(0);for(let tt=0;tt<=1.9;tt+=0.004){const p=P(tt);L+=Math.hypot(p[0]-prev[0],p[1]-prev[1]);samples.push([L,tt]);prev=p}
+  const tAt=len=>{for(const [l,tt] of samples)if(l>=len)return tt;return 1.9};
+  let out='',acc=1.2;
+  W.forEach((w,i)=>{const mid=(acc+w/2)*sc;acc+=w+0.4;const tt=tAt(mid);
+   [-1,1].forEach(side=>{let [x,y]=P(tt);x=160+side*(160-x);
+    const dx=-rx*Math.cos(tt)*side*-1,dy=(upper?ry:-ry)*Math.sin(tt);const ang=Math.atan2(dy,dx)*180/Math.PI;
+    const q=upper?(side<0?1:2):(side<0?4:3),num=`${q}${i+1}`,on=(i+1)===n&&upper===up;
+    const ww=w*sc*0.92,dd=D[i]*sc*0.9,r=i<2?3:i<5?5:6;
+    out+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect class="at${on?' on':''}" x="${-ww/2}" y="${-dd/2}" width="${ww}" height="${dd}" rx="${r}"/></g>`;
+    const nx=x+(x-160)/Math.hypot(x-160,y-(upper?cy:cy))*0,lx=x+(x-160)*0.16,ly=y+(y-cy)*0.16+(upper?-2:5);
+    out+=`<text class="an${on?' on':''}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${num}</text>`;
+   });
+  });
+  return out};
+ return `<figure class="archfig"><svg viewBox="0 6 320 300" role="img" aria-label="Arch chart with FDI numbers"><line class="mid" x1="160" y1="20" x2="160" y2="292"/>${arch(true)}${arch(false)}
+ <text class="ska" x="22" y="156">Right</text><text class="ska" x="298" y="156" text-anchor="end">Left</text><text class="skn" x="160" y="148" text-anchor="middle">Upper</text><text class="skn" x="160" y="168" text-anchor="middle">Lower</text></svg><figcaption>FDI numbers, as if facing the patient. This tooth is highlighted on both sides.</figcaption></figure>`;
+}
+/* chronology timeline */
+const CHR={"maxillary_first_molar.glb":[[-.42],[0],[3,4],[6,7],[9,10]],"maxillary_second_molar.glb":[[1],[2.5,3],[7,8],[12,13],[14,16]],"maxillary_third_molar.glb":[[4],[7,9],[12,16],[17,21],[18,25]],
+"mandibular_first_molar.glb":[[-.42],[0],[2.5,3],[6,7],[9,10]],"mandibular_second_molar.glb":[[1],[2.5,3],[7,8],[11,13],[14,15]],"mandibular_third_molar.glb":[[4],[8,10],[12,16],[17,21],[18,25]]};
+function chronLine(file){
+ const c=CHR[BASE(file)];if(!c)return '';const X0=92,X1=330,xs=a=>a<0?X0+(a+.75)/.75*20:X0+20+a/25*(X1-X0-20);
+ const names=['Dental organ','Calcification','Enamel done','Eruption','Root done'];
+ const rows=c.map((r,i)=>{const y=26+i*22,a=xs(r[0]),b=xs(r[r.length-1]);
+  return `<text class="skt" x="4" y="${y+4}">${names[i]}</text><line class="trk" x1="${X0}" y1="${y}" x2="${X1}" y2="${y}"/>${r.length>1?`<line class="bar" x1="${a}" y1="${y}" x2="${b}" y2="${y}"/>`:`<circle class="dot" cx="${a}" cy="${y}" r="4.5"/>`}`}).join('');
+ const ticks=[[0,'birth'],[5,'5'],[10,'10'],[15,'15'],[20,'20'],[25,'25 y']].map(([a,l])=>`<line class="tk" x1="${xs(a)}" y1="${132}" x2="${xs(a)}" y2="${137}"/><text class="skn" x="${xs(a)}" y="${149}" text-anchor="${a<0?'start':'middle'}">${l}</text>`).join('');
+ return `<figure class="chrfig"><svg viewBox="0 8 340 146" role="img" aria-label="Development timeline"><line class="trk" x1="${X0}" y1="132" x2="${X1}" y2="132"/><text class="skn" x="${X0-4}" y="149" text-anchor="end">in utero</text><line class="mid" x1="${xs(0)}" y1="14" x2="${xs(0)}" y2="132"/>${rows}${ticks}</svg></figure>`;
+}
+const TOOTH_GLYPH='<svg class="glyph" viewBox="0 0 64 80" aria-hidden="true"><path d="M10 14 Q12 4 22 6 Q27 10 32 7 Q37 10 42 6 Q52 4 54 14 Q58 30 52 38 Q50 42 48 44 L44 72 Q42 77 39 72 L35 50 Q32 46 29 50 L25 72 Q22 77 20 72 L16 44 Q14 42 12 38 Q6 30 10 14Z"/><path class="cej" d="M13 38 Q32 46 51 38"/></svg>';
+
 const QFIELDS={
 roots:{q:"How many roots does this tooth normally have?",val:{"maxillary_first_molar.glb":"3, widely separated","maxillary_second_molar.glb":"3, less divergent","maxillary_third_molar.glb":"Usually 3, often fused","mandibular_first_molar.glb":"2, widely separated","mandibular_second_molar.glb":"2, closer together","mandibular_third_molar.glb":"2, often fused","maxillary_first_molar_with_cusp_of_carabelli.glb":"3, widely separated"},extra:["1","4"]},
 erupt:{q:"When does this tooth erupt?",val:Object.fromEntries(Object.entries(FACTS).map(([k,v])=>[k,v.erupt])),extra:["9–10 years","8–9 years"]},
@@ -593,7 +711,8 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 function renderInfo(file,infoId,active){
  const info=toothInfo[file],box=$(infoId),keys=Object.keys(info);
  const cur=keys.includes(active)?active:keys[0];box.dataset.sec=cur;
- box.innerHTML=`<div class="secs" role="tablist">${keys.map(k=>`<button aria-pressed="${k===cur}" data-sec="${esc(k)}">${esc(k)}</button>`).join('')}</div><div class="sectext">${info[cur]}</div>`;
+ const ex=({Numbering:archChart,Chronology:chronLine,'Identify it':f=>sketch(f,false)}[cur]||(()=>''))(file);
+ box.innerHTML=`<div class="secs" role="tablist">${keys.map(k=>`<button aria-pressed="${k===cur}" data-sec="${esc(k)}">${esc(k)}</button>`).join('')}</div><div class="sectext">${ex}${info[cur]}</div>`;
  box.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>renderInfo(file,infoId,b.dataset.sec));
 }
 
@@ -603,7 +722,7 @@ function renderDiff(){
  if(a===b){d.innerHTML='<h2>Key differences</h2><p class="note">Both plates show the same tooth. Choose a different molar for Plate B.</p>';return}
  const ra=FACTS[a],rb=FACTS[b],n=ROWS.filter(([k])=>ra[k]!==rb[k]).length;
  const na=byFile(a).name,nb=byFile(b).name;
- d.innerHTML=`<h2>Key differences</h2><p class="note">${n} of ${ROWS.length} features differ, marked ≠.</p><table><thead><tr><th></th><th>${esc(na)}</th><th>${esc(nb)}</th></tr></thead><tbody>${ROWS.map(([k,l],i)=>{const f=k==='outline'?outlineCell:esc;return `<tr style="--i:${i}" class="${ra[k]!==rb[k]?'differs':''}"><th>${esc(l)}</th><td data-l="${esc(na)}">${f(ra[k])}</td><td data-l="${esc(nb)}">${f(rb[k])}</td></tr>`}).join('')}</tbody></table>`;
+ d.innerHTML=`<h2>Key differences</h2><p class="note">${n} of ${ROWS.length} features differ, marked ≠.</p><table><thead><tr><th></th><th>${esc(na)}</th><th>${esc(nb)}</th></tr></thead><tbody>${ROWS.map(([k,l],i)=>{const f=k==='outline'?((v,file)=>`<span class="outline">${sketch(file,true)}${esc(v)}</span>`):esc;return `<tr style="--i:${i}" class="${ra[k]!==rb[k]?'differs':''}"><th>${esc(l)}</th><td data-l="${esc(na)}">${f(ra[k],a)}</td><td data-l="${esc(nb)}">${f(rb[k],b)}</td></tr>`}).join('')}</tbody></table>`;
 }
 
 function pick(side,file){
@@ -768,7 +887,7 @@ function spotSummary(){
  const best=store.get('molarSpotBest',0);if(pts>best)store.set('molarSpotBest',pts);
  $('qProg').textContent='Spotter complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
  const miss=spot.miss.filter(m=>m.a!=='—');
- $('qSummary').innerHTML=`<div class="summary"><h3>${pts} out of ${max}</h3><p class="note">Average ${avg} s per station · best ever ${Math.max(pts,best)}/${max}. ${pts===max?'<span class="perfect">A perfect run.</span>':pts>=15?'Exam-ready on molars.':'Run it again after revising the misses below.'}</p>${miss.length?`<ol>${miss.map(m=>`<li>${esc(m.q)}${/^Identify/.test(m.q)?'':` <span class="note">(${esc(m.t)})</span>`}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
+ $('qSummary').innerHTML=`<div class="summary">${TOOTH_GLYPH}<h3>${pts} out of ${max}</h3><p class="note">Average ${avg} s per station · best ever ${Math.max(pts,best)}/${max}. ${pts===max?'<span class="perfect">A perfect run.</span>':pts>=15?'Exam-ready on molars.':'Run it again after revising the misses below.'}</p>${miss.length?`<ol>${miss.map(m=>`<li>${esc(m.q)}${/^Identify/.test(m.q)?'':` <span class="note">(${esc(m.t)})</span>`}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
  spot.n=0;spot.pts=0;spot.miss=[];spot.times=[];quiz.n=0;
  $('qNext').innerHTML='Start a new run <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';$('qNext').hidden=false;
 }
@@ -829,7 +948,7 @@ function answerQ(btn){
 function showSummary(){
  const n=ROUND,r=quiz.rs;gc('quiz-round-complete');
  $('qProg').textContent='Round complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
- $('qSummary').innerHTML=`<div class="summary"><h3>${r} out of ${n}</h3><p class="note">${r===n?'<span class="perfect">A perfect round.</span>':r>=7?'Solid. Review the ones you missed below.':'Worth another round. Here is what to revise.'}</p>${quiz.miss.length?`<ol>${quiz.miss.map(m=>`<li>${esc(m.q)}${m.t&&!/Which (tooth|molar)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
+ $('qSummary').innerHTML=`<div class="summary">${TOOTH_GLYPH}<h3>${r} out of ${n}</h3><p class="note">${r===n?'<span class="perfect">A perfect round.</span>':r>=7?'Solid. Review the ones you missed below.':'Worth another round. Here is what to revise.'}</p>${quiz.miss.length?`<ol>${quiz.miss.map(m=>`<li>${esc(m.q)}${m.t&&!/Which (tooth|molar)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
  quiz.n=0;quiz.rs=0;quiz.miss=[];
  $('qNext').innerHTML='Start a new round <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';$('qNext').hidden=false;
 }
