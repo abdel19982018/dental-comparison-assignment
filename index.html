@@ -134,7 +134,7 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .sectext::after{content:"";display:block;clear:both}
 .skfig{float:right;width:210px;margin:0 0 10px 16px}
 .skfig svg,.archfig svg,.chrfig svg{width:100%;height:auto;display:block}
-.archfig{max-width:360px}.chrfig{max-width:470px}
+.archfig{max-width:360px}.archfig .nsys{margin:0 0 6px}.archfig .nsys button{padding:5px 12px;font-size:12.5px}.chrfig{max-width:470px}
 .skfig figcaption,.archfig figcaption{font:italic 12.5px/1.4 Newsreader,Georgia,serif;color:var(--mute);margin-top:4px}
 .sko{fill:var(--plate);stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}
 .skg{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
@@ -616,13 +616,23 @@ function archChart(file){
     const ww=w*sc*0.92,dd=D[i]*sc*0.9,r=pr?(i<3?3:6):(i<2?3:i<5?5:6);
     out+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect class="at${on?' on':''}" x="${-ww/2}" y="${-dd/2}" width="${ww}" height="${dd}" rx="${r}"/></g>`;
     const nx=x+(x-160)/Math.hypot(x-160,y-(upper?cy:cy))*0,lx=x+(x-160)*0.16,ly=y+(y-cy)*0.16+(upper?-2:5);
-    out+=`<text class="an${on?' on':''}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${num}</text>`;
+    out+=`<text class="an${on?' on':''}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" data-q="${q-QO}" data-i="${i+1}">${numLabel(NSYS,q-QO,i+1,pr)}</text>`;
    });
   });
   return out};
- return `<figure class="archfig"><svg viewBox="0 6 320 300" role="img" aria-label="Arch chart with FDI numbers"><line class="mid" x1="160" y1="20" x2="160" y2="292"/>${arch(true)}${arch(false)}
- <text class="ska" x="22" y="156">Right</text><text class="ska" x="298" y="156" text-anchor="end">Left</text><text class="skn" x="160" y="148" text-anchor="middle">Upper</text><text class="skn" x="160" y="168" text-anchor="middle">Lower</text></svg><figcaption>FDI numbers, as if facing the patient. This tooth is highlighted on both sides.</figcaption></figure>`;
+ return `<figure class="archfig" data-pr="${pr?1:''}"><div class="modes nsys" role="group" aria-label="Numbering system">${['FDI','Universal','Palmer'].map(k=>`<button data-n="${k}" aria-pressed="${k===NSYS}">${k}</button>`).join('')}</div><svg viewBox="0 6 320 300" role="img" aria-label="Arch chart with tooth numbers"><line class="mid" x1="160" y1="20" x2="160" y2="292"/>${arch(true)}${arch(false)}
+ <text class="ska" x="22" y="156">Right</text><text class="ska" x="298" y="156" text-anchor="end">Left</text><text class="skn" x="160" y="148" text-anchor="middle">Upper</text><text class="skn" x="160" y="168" text-anchor="middle">Lower</text></svg><figcaption>${NCAP[NSYS]}, as if facing the patient. This tooth is highlighted on both sides.</figcaption></figure>`;
 }
+/* numbering systems */
+let NSYS='FDI';try{NSYS=localStorage.getItem('numSys')||'FDI'}catch(e){}
+const NCAP={FDI:'FDI numbers',Universal:'Universal numbers',Palmer:'Palmer notation'};
+function numLabel(sys,q,i,pr){
+ if(sys==='Universal')return pr?['EDCBA','FGHIJ','ONMLK','PQRST'][q-1][i-1]:String([9-i,8+i,25-i,24+i][q-1]);
+ if(sys==='Palmer'){const x=pr?'ABCDE'[i-1]:i;return [x+'┘','└'+x,'┌'+x,x+'┐'][q-1]}
+ return `${q+(pr?4:0)}${i}`}
+document.addEventListener('click',e=>{const b=e.target.closest('.nsys button');if(!b)return;NSYS=b.dataset.n;try{localStorage.setItem('numSys',NSYS)}catch(e){}
+ document.querySelectorAll('.archfig').forEach(f=>{const pr=!!f.dataset.pr;f.querySelectorAll('.nsys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.n===NSYS));
+  f.querySelectorAll('text.an').forEach(t=>t.textContent=numLabel(NSYS,+t.dataset.q,+t.dataset.i,pr));const c=f.querySelector('figcaption');c.textContent=c.textContent.replace(/^[^,]+/,NCAP[NSYS])})});
 /* chronology timeline */
 const CHR={"maxillary_first_molar.glb":[[-.42],[0],[3,4],[6,7],[9,10]],"maxillary_second_molar.glb":[[1],[2.5,3],[7,8],[12,13],[14,16]],"maxillary_third_molar.glb":[[4],[7,9],[12,16],[17,21],[18,25]],
 "mandibular_first_molar.glb":[[-.42],[0],[2.5,3],[6,7],[9,10]],"mandibular_second_molar.glb":[[1],[2.5,3],[7,8],[11,13],[14,15]],"mandibular_third_molar.glb":[[4],[8,10],[12,16],[17,21],[18,25]]};
