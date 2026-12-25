@@ -323,7 +323,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 </section>
 
 <section id="quiz" class="quiz" hidden>
-<div class="qbars"><div class="modes" id="quizModes" role="group" aria-label="Quiz mode"><button data-mode="quick" aria-pressed="true">Quick quiz</button><button data-mode="spot" aria-pressed="false">Spotter (timed)</button></div><div class="modes" id="dentModes" role="group" aria-label="Teeth to quiz"><button data-d="perm" aria-pressed="false">Permanent</button><button data-d="primary" aria-pressed="false">Primary</button><button data-d="both" aria-pressed="true">Both</button></div></div>
+<div class="qbars"><div class="modes" id="quizModes" role="group" aria-label="Quiz mode"><button data-mode="quick" aria-pressed="true">Quick quiz</button><button data-mode="spot" aria-pressed="false">Spotter (timed)</button><button data-mode="side" aria-pressed="false">Right or left?</button></div><div class="modes" id="dentModes" role="group" aria-label="Teeth to quiz"><button data-d="perm" aria-pressed="false">Permanent</button><button data-d="primary" aria-pressed="false">Primary</button><button data-d="both" aria-pressed="true">Both</button></div></div>
 <div class="qmeta"><span>Score <b id="qScore">0/0</b></span><span class="streak" id="qStreakWrap">Streak <b id="qStreak">0</b></span><span>Best <b id="qBest">0</b></span></div>
 <div class="accbar"><i id="accbar"></i></div>
 <figure><div class="stage"><div class="loadbar" id="barQ"></div><model-viewer id="viewerQ" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="0.92" interpolation-decay="140"></model-viewer></div></figure>
@@ -677,10 +677,10 @@ const editing=location.hash==='#edit';
 const sel={A:'',B:''};
 
 function reveal(mv){clearTimeout(mv._t);mv.classList.remove('swapping')}
-function setModel(mv,file,bar){
- const t=byFile(file);
+function setModel(mv,file,bar,mirror){
+ const t=byFile(file),sc=mirror?'-1 1 1':'1 1 1';
  renderHotspots(mv,file);
- if(mv.getAttribute('src')===file){reveal(mv);return}
+ if(mv.getAttribute('src')===file){mv.setAttribute('scale',sc);reveal(mv);return}
  mv.classList.add('swapping');
  if(bar){bar.style.opacity=1;bar.style.width='6%'}
  const token=(mv._tok=(mv._tok||0)+1);
@@ -688,7 +688,7 @@ function setModel(mv,file,bar){
  setTimeout(()=>{
   if(token!==mv._tok)return;
   mv.setAttribute('orientation',t&&t.upper?'0deg 180deg 0deg':'0deg 0deg 0deg');
-  mv.setAttribute('src',file);
+  mv.setAttribute('scale',sc);mv.setAttribute('src',file);
   clearTimeout(mv._t);mv._t=setTimeout(()=>reveal(mv),6000);
  },mv.getAttribute('src')?240:0);
 }
@@ -975,15 +975,66 @@ function setMode(m){
  MODE=m;stopTimer();if(m==='spot')gc('spotter-start');
  $('quizModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  document.querySelector('#quiz .qmeta').hidden=m==='spot';document.querySelector('#quiz .accbar').hidden=m==='spot';
- const mv=$('viewerQ');if(m==='quick'){mv.setAttribute('auto-rotate','');mv._spotOrbit=null}
+ const mv=$('viewerQ');if(m!=='spot'){mv.setAttribute('auto-rotate','');mv._spotOrbit=null}if(m==='side')gc('side-quiz-start');
  quiz.queue=null;quiz.n=0;quiz.rs=0;quiz.miss=[];spot.n=0;spot.pts=0;spot.miss=[];spot.times=[];
  newQuestion();
 }
 $('quizModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 const paintDent=()=>$('dentModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===DENT));paintDent();
 $('dentModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(DENT===b.dataset.d)return;DENT=b.dataset.d;store.set('quizDent',DENT);paintDent();setMode(MODE)});
+/* right-or-left: every model is from the patient's left; a mirrored model is a right tooth */
+const CING='The cingulum and lingual fossa are on the lingual side, so the smooth, convex face is labial.',CINGP='The cingulum and lingual fossa are on the palatal side, so the smooth, convex face is labial.';
+const SIDE={
+"maxillary_central_incisor.glb":[CINGP,'The mesioincisal angle is a sharp right angle and the distoincisal angle is rounded. The mesial contact also sits closer to the incisal edge.'],
+"maxillary_lateral_incisor.glb":[CINGP,'Both incisal angles are rounded, but the distoincisal one is more rounded. The root often bends distally near its tip.'],
+"maxillary_canine.glb":[CINGP,'The mesial cusp slope is shorter than the distal slope, and the mesial contact sits nearer the cusp tip than the distal one.'],
+"maxillary_first_premolar.glb":['The buccal cusp is the taller, longer one, and the buccal root sits under it.','Look for the canine fossa, a depression on the mesial surface running from the crown onto the root, and the groove crossing the mesial marginal ridge. Neither is on the distal side.'],
+"maxillary_second_premolar.glb":['The buccal surface is the broader, more convex one, with a ridge running down to the buccal cusp tip.','The mesial slope of the buccal cusp is usually shorter than the distal, so the tip sits a little mesial. The cervical line also curves more on the mesial.'],
+"maxillary_first_molar.glb":['The palatal root is the largest and longest, and the tubercle of Carabelli, when present, is on the palatal side.','The crown narrows distally, the mesiobuccal cusp is broader than the distobuccal, and the mesial marginal ridge is longer than the distal.'],
+"maxillary_second_molar.glb":['The palatal root marks the palatal side.','The distobuccal cusp is smaller than in the upper 6, so the crown narrows distally. The buccal roots incline distally.'],
+"maxillary_third_molar.glb":['The roots are often fused, so use the crown: it narrows toward the palatal side.','The crown tapers distally and the roots usually curve distally.'],
+"mandibular_central_incisor.glb":[CING,'This tooth is nearly symmetrical, so use the cervical line, which curves more on the mesial, and the root, whose distal surface has the deeper groove.'],
+"mandibular_lateral_incisor.glb":[CING,'The mesial outline is longer, so the incisal ridge slopes down toward the distal, and the distoincisal angle is more rounded.'],
+"mandibular_canine.glb":[CING,'The mesial outline is nearly straight with its contact high in the incisal third. The distal outline is convex, with its contact lower.'],
+"mandibular_first_premolar.glb":['The buccal cusp is large and pointed and the lingual cusp is tiny, so the occlusal surface slopes steeply toward the lingual.','The mesiolingual groove crosses the mesial marginal ridge, and the mesial marginal ridge sits lower than the distal one.'],
+"mandibular_second_premolar.glb":['The buccal cusp is the bigger one, and the crown narrows toward the lingual.','Lingually, the mesiolingual cusp is wider than the distolingual. The distal contact sits more cervically than the mesial.'],
+"mandibular_first_molar.glb":['The lingual cusps are taller and sharper. The buccal side has three cusps and two grooves.','The distal cusp is the small one at the distobuccal corner, the crown narrows distally, and the mesial root is broader and longer than the distal.'],
+"mandibular_second_molar.glb":['The lingual cusps are the taller ones. The buccal side has two cusps split by one groove.','The crown narrows distally and its distal marginal ridge sits lower. The mesial root is slightly longer, and both roots lean distally.'],
+"mandibular_third_molar.glb":['The lingual cusps are the taller ones.','The crown tapers distally and the roots are usually curved distally, often a lot.'],
+"primary_maxillary_central_incisor.glb":[CINGP,'Like its permanent successor, the mesioincisal angle is sharper than the distoincisal one, and the cervical line curves more on the mesial.'],
+"primary_maxillary_lateral_incisor.glb":[CINGP,'The distoincisal angle is the more rounded one, and the cervical line curves more on the mesial.'],
+"primary_maxillary_canine.glb":[CINGP,'Unlike the permanent canine, the mesial cusp slope is longer than the distal, so the cusp tip sits distal to the long axis.'],
+"primary_maxillary_first_molar.glb":['The palatal root is the longest, and the buccal surface carries the prominent cervical ridge.','The cervical ridge bulges most on the mesial half, the mesiobuccal cusp is large and the distobuccal small, and the crown is shorter and narrower distally.'],
+"primary_maxillary_second_molar.glb":['The palatal root and the tubercle of Carabelli mark the palatal side.','It reads like an upper 6: Carabelli sits on the mesiolingual cusp and the crown narrows distally.'],
+"primary_mandibular_central_incisor.glb":[CING,'This tooth is nearly symmetrical, so use the cervical line, which curves more on the mesial.'],
+"primary_mandibular_lateral_incisor.glb":[CING,'The incisal ridge slopes down toward the distal, and the distal corner is more rounded.'],
+"primary_mandibular_canine.glb":[CING,'The mesial cusp slope is shorter than the distal, so the cusp tip sits mesial of centre.'],
+"primary_mandibular_first_molar.glb":['The buccal surface carries a very prominent cervical ridge.','That cervical ridge is most prominent mesially, the cervical line rises from mesial to distal, and the mesial marginal ridge is so big it looks like a cusp. The mesial root is wider and longer.'],
+"primary_mandibular_second_molar.glb":['The buccal side has three cusps of nearly equal size, and the two lingual cusps sit opposite.','It reads like a lower 6: the crown narrows distally, the distal marginal ridge is lower, and the mesial root is the broader one.']
+};
+function sideQuestion(){
+ const R=quiz.queue,LEN=R?R.length:ROUND;
+ if(quiz.n>=LEN)return showSummary();
+ $('qSummary').innerHTML='';$('qText').hidden=false;$('qOpts').hidden=false;document.querySelector('#quiz figure').hidden=false;
+ quiz.n++;$('qProg').textContent=`${R?'Retry':'Question'} ${quiz.n} of ${LEN}`;
+ let t,right;
+ if(R){const m=R[quiz.n-1];t=byFile(m.file);right=m.right}
+ else{const pool=qpool().filter(x=>SIDE[x.file]);do{t=pool[Math.floor(Math.random()*pool.length)]}while(quiz.last&&t.file===quiz.last&&pool.length>1);right=Math.random()<.5}
+ quiz.last=t.file;
+ const arch=t.upper?'Upper':'Lower',answer=`${arch} ${right?'right':'left'}`,opts=[`${arch} right`,`${arch} left`];
+ const [face,mes]=SIDE[t.file],surf=/incisor|canine/.test(t.file)?'labial':'buccal',dir=right?'right':'left';
+ const explain=`${answer}. Find the ${surf} side first: ${face} Then find mesial: ${mes} With the ${surf} side facing you and the crown pointing ${t.upper?'down':'up'}, as in the mouth, mesial is on your ${dir}, so it's from the patient's ${dir}.`;
+ const q=`This is ${/^[AEIOU]/.test(t.name)?'an':'a'} ${t.name.toLowerCase()}. Which side is it from?`;
+ quiz.current={answer,explain,q,opts,file:t.file,right};quiz.tooth=t.name;
+ setModel($('viewerQ'),t.file,$('barQ'),right);
+ const qt=$('qText');qt.textContent=q;qt.style.animation='none';void qt.offsetWidth;qt.style.animation='';
+ $('qExplain').innerHTML='';$('qNext').hidden=true;
+ $('qOpts').innerHTML=opts.map((o,i)=>`<button style="--i:${i}" data-v="${esc(o)}"><span class="key">${'AB'[i]}</span><span>${esc(o)}</span></button>`).join('');
+ $('qOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>answerQ(b));
+}
 function newQuestion(){
  if(MODE==='spot')return spotStation();
+ if(MODE==='side')return sideQuestion();
  const R=quiz.queue,LEN=R?R.length:ROUND;
  if(quiz.n>=LEN)return showSummary();
  $('qSummary').innerHTML='';$('qText').hidden=false;$('qOpts').hidden=false;document.querySelector('#quiz figure').hidden=false;
@@ -1022,7 +1073,7 @@ function answerQ(btn){
  const c=quiz.current;if(c.done)return;c.done=true;
  const ok=btn.dataset.v===c.answer;
  quiz.total++;
- quiz.rs+=ok?1:0;if(!ok)quiz.miss.push({q:c.q,a:c.answer,t:quiz.tooth,you:btn.dataset.v,opts:c.opts,file:c.file,explain:c.explain});
+ quiz.rs+=ok?1:0;if(!ok)quiz.miss.push({q:c.q,a:c.answer,t:quiz.tooth,you:btn.dataset.v,opts:c.opts,file:c.file,explain:c.explain,right:c.right});
  if(ok){quiz.score++;quiz.streak++;if(quiz.streak>quiz.best){quiz.best=quiz.streak;store.set('molarBest',quiz.best)}}else quiz.streak=0;
  $('qOpts').querySelectorAll('button').forEach(b=>{if(b.dataset.v===c.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim');b.disabled=true});
  const ms=ok&&[3,5,10,15,20].includes(quiz.streak)?` <span class="milestone">${quiz.streak} in a row.</span>`:'';
@@ -1030,7 +1081,7 @@ function answerQ(btn){
  paintStats();
  $('qNext').hidden=false;$('qNext').focus({preventScroll:true});
 }
-const missList=ms=>ms.length?`<ol>${ms.map(m=>`<li>${esc(m.q)}${m.t&&!/^(Which (tooth|molar)|Identify)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br>${m.you?`<span class="you">You said ${esc(m.you)}</span>`:'<span class="you">No answer</span>'}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:'';
+const missList=ms=>ms.length?`<ol>${ms.map(m=>`<li>${esc(m.q)}${m.t&&!/^(Which (tooth|molar)|Identify|This is)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br>${m.you?`<span class="you">You said ${esc(m.you)}</span>`:'<span class="you">No answer</span>'}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:'';
 function showSummary(){
  const wasRetry=!!quiz.queue,n=wasRetry?quiz.queue.length:ROUND,r=quiz.rs;gc(wasRetry?'quiz-retry-complete':'quiz-round-complete');
  $('qProg').textContent='Round complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
