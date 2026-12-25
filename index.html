@@ -168,6 +168,30 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .glyph path{fill:var(--plate);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.glyph .cej{fill:none;stroke-width:1.4;opacity:.6}
 .divider{margin:6px 0 22px;max-width:420px}.divider svg{width:100%;height:auto;display:block}
 .divider .dl{fill:none;stroke:var(--rule);stroke-width:1.4}.divider .dg{fill:var(--plate);stroke:var(--mute);stroke-width:1.1}
+.infohd{display:none}
+@media(max-width:640px){
+ #compare .plates{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;grid-template-areas:"ha hb" "fa fb" "la la" "lb lb" "ia ia" "ib ib"}
+ .plate{display:contents}
+ .plate:nth-child(1)>.plate-head{grid-area:ha}.plate:nth-child(2)>.plate-head{grid-area:hb}
+ .plate:nth-child(1)>figure{grid-area:fa}.plate:nth-child(2)>figure{grid-area:fb}
+ #lmB .lmhint{display:none}
+ #lmA{grid-area:la}#lmB{grid-area:lb}#infoA{grid-area:ia}#infoB{grid-area:ib;margin-top:34px}
+ .plates>.plate>figure{margin:0;min-width:0}
+ .plate-head{flex-direction:column;align-items:stretch;gap:3px;margin-bottom:8px}
+ .plate-no{font-size:14px}
+ .dd{max-width:none}
+ .dd-btn{font-size:13px;padding:7px 9px;min-height:40px;border-radius:9px}
+ .dd-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+ .dd-menu{width:calc(100vw - 36px)}
+ .plate:nth-child(2) .dd-menu{left:auto;right:0}
+ .plates .stage{aspect-ratio:3/4}
+ .lbl-toggle{right:6px;top:6px;padding:3px 8px;font-size:11px}
+ .views{left:6px;bottom:6px;padding:2px}.views button{padding:4px 7px;font-size:11px}
+ .hotspot span{font-size:10.5px;padding:2px 6px}
+ .plates figcaption{font-size:13px;margin-top:6px}
+ .infohd{display:block;font:italic 500 17px Newsreader,Georgia,serif;color:var(--ink);margin:22px 0 -6px}
+ .infohd span{color:var(--mute)}
+}
 @media(max-width:560px){.skfig{float:none;width:220px;margin:0 auto 12px}}
 figcaption{font:italic 15px/1.45 Newsreader,Georgia,serif;color:var(--ink2);margin:10px 2px 0}
 figcaption b{font-style:normal;font-weight:600}
@@ -678,6 +702,8 @@ let LABELS={};
 const editing=location.hash==='#edit';
 const sel={A:'',B:''};
 
+if(matchMedia('(max-width:640px)').matches)['viewerA','viewerB'].forEach(id=>document.getElementById(id).setAttribute('max-camera-orbit','Infinity 180deg 220%'));
+const RAD=mv=>mv.id!=='viewerQ'&&matchMedia('(max-width:640px)').matches?'135%':'auto';
 function reveal(mv){clearTimeout(mv._t);mv.classList.remove('swapping')}
 function setModel(mv,file,bar,mirror){
  const t=byFile(file),sc=mirror?'-1 1 1':'1 1 1';
@@ -702,8 +728,8 @@ function setModel(mv,file,bar,mirror){
  mv.addEventListener('load',done);mv.addEventListener('error',()=>{done();note.textContent='Couldn’t load this tooth. Check your connection.';note.classList.add('on')});
  mv.addEventListener('load',()=>{
   const f=mv.getAttribute('src'),end=(f==='mandibular_first_molar.glb'?250:70);
-  mv.cameraOrbit=`${end-40}deg 90deg auto`;mv.jumpCameraToGoal();
-  requestAnimationFrame(()=>{reveal(mv);if(mv._spotOrbit){mv.cameraOrbit=mv._spotOrbit;mv._spotOrbit=null}else mv.cameraOrbit=`${end}deg 80deg auto`});
+  mv.cameraOrbit=`${end-40}deg 90deg ${RAD(mv)}`;mv.jumpCameraToGoal();
+  requestAnimationFrame(()=>{reveal(mv);if(mv._spotOrbit){mv.cameraOrbit=mv._spotOrbit;mv._spotOrbit=null}else mv.cameraOrbit=`${end}deg 80deg ${RAD(mv)}`});
   const g=document.querySelector(`.views[data-mv="${mv.id}"]`);if(g)g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view==='side'));mv.classList.remove('topview');
  });
  mv.addEventListener('error',()=>reveal(mv));
@@ -758,7 +784,7 @@ function showLM(mv,name,btn){
 }
 function renderHotspots(mv,file){
  mv.querySelectorAll('.hotspot').forEach(h=>h.remove());
- const lmb=$('lm'+mv.id.slice(-1));if(lmb&&mv.id!=='viewerQ')lmb.innerHTML=(LABELS[file]||[]).length?'<p class="lmhint">Tap a label for notes.</p>':'';
+ const lmb=$('lm'+mv.id.slice(-1));if(lmb&&mv.id!=='viewerQ')lmb.innerHTML=(LABELS[file]||[]).length?`<p class="lmhint">Tap a ${matchMedia('(max-width:640px)').matches?'dot':'label'} for notes.</p>`:'';
  if(mv.id==='viewerQ')return;
  (LABELS[file]||[]).forEach((l,i)=>{
   const b=document.createElement('button');
@@ -792,7 +818,7 @@ function renderInfo(file,infoId,active){
  const info=toothInfo[file],box=$(infoId),keys=Object.keys(info);
  const cur=keys.includes(active)?active:keys[0];box.dataset.sec=cur;
  const ex=({Numbering:archChart,Chronology:chronLine,'Identify it':f=>sketch(f,false)}[cur]||(()=>''))(file);
- box.innerHTML=`<div class="secs" role="tablist">${keys.map(k=>`<button aria-pressed="${k===cur}" data-sec="${esc(k)}">${esc(k)}</button>`).join('')}</div><div class="sectext">${ex}${info[cur]}</div>`;
+ box.innerHTML=`<div class="infohd"><span>Plate ${infoId.slice(-1)} ·</span> ${esc((byFile(file)||{}).name||'')}</div><div class="secs" role="tablist">${keys.map(k=>`<button aria-pressed="${k===cur}" data-sec="${esc(k)}">${esc(k)}</button>`).join('')}</div><div class="sectext">${ex}${info[cur]}</div>`;
  box.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>renderInfo(file,infoId,b.dataset.sec));
  const tabs=box.querySelector('.secs'),act=tabs.querySelector('[aria-pressed=true]'),more=()=>tabs.classList.toggle('more',tabs.scrollLeft+tabs.clientWidth<tabs.scrollWidth-4);
  if(act&&act.offsetLeft+act.offsetWidth>tabs.clientWidth)tabs.scrollLeft=act.offsetLeft-24;tabs.onscroll=more;more();
@@ -819,11 +845,12 @@ buildDD('A');buildDD('B');
 document.querySelectorAll('.views').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
  const mv=$(g.dataset.mv),o=mv.getCameraOrbit(),th=o.theta*180/Math.PI;
  const phi={side:80,occlusal:0.5,apical:179.5}[b.dataset.view];
- mv.removeAttribute('auto-rotate');mv.cameraOrbit=`${th}deg ${phi}deg auto`;
+ mv.removeAttribute('auto-rotate');mv.cameraOrbit=`${th}deg ${phi}deg ${RAD(mv)}`;
  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  mv.classList.toggle('topview',b.dataset.view!=='side');
 }));
 document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const s=$(b.dataset.stage),on=!s.classList.contains('show-labels');s.classList.toggle('show-labels',on);s.classList.toggle('no-labels',!on);b.setAttribute('aria-pressed',on)});
+if(matchMedia('(max-width:640px)').matches)['A','B'].forEach(k=>{$('stage'+k).classList.remove('show-labels');document.querySelector(`[data-stage="stage${k}"]`).setAttribute('aria-pressed','false')});
 
 function moveBar(){const t=document.querySelector('[data-tab][aria-selected=true]'),p=$('bar');p.style.width=t.offsetWidth+'px';p.style.transform=`translateX(${t.offsetLeft}px)`}
 function showTab(name){
