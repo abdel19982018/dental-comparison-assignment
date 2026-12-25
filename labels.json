@@ -435,5 +435,255 @@
    "position": "1.15349m -2.26170m -3.21872m",
    "normal": "0.93365m -0.12997m -0.33378m"
   }
+ ],
+ "primary_mandibular_canine.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "5.77825m -6.61879m 3.88821m",
+   "normal": "-0.23517m 0.14140m 0.96161m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "5.77570m -7.64547m 3.93942m",
+   "normal": "-0.24100m -0.04582m 0.96944m"
+  },
+  {
+   "name": "Cingulum",
+   "position": "6.13707m -7.37891m 2.33578m",
+   "normal": "0.22783m 0.35611m -0.90624m"
+  },
+  {
+   "name": "Cusp tip",
+   "position": "5.79871m -5.31190m 3.21316m",
+   "normal": "0.01225m 0.99964m 0.02408m"
+  },
+  {
+   "name": "Root",
+   "position": "5.88357m -9.89384m 3.49179m",
+   "normal": "-0.23742m -0.20077m 0.95043m"
+  }
+ ],
+ "primary_mandibular_central_incisor.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "0.19171m -6.54369m 2.26492m",
+   "normal": "0.05794m 0.14940m 0.98708m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "0.14289m -7.46640m 2.32943m",
+   "normal": "0.04239m -0.26710m 0.96274m"
+  },
+  {
+   "name": "Cingulum",
+   "position": "0.08869m -7.20578m 0.79403m",
+   "normal": "-0.04323m 0.00942m -0.99902m"
+  },
+  {
+   "name": "Incisal ridge",
+   "position": "0.07203m -5.30733m 1.76004m",
+   "normal": "0.00454m 0.99866m -0.05150m"
+  },
+  {
+   "name": "Root",
+   "position": "0.13267m -9.28483m 1.93049m",
+   "normal": "0.05918m -0.17132m 0.98344m"
+  }
+ ],
+ "primary_mandibular_first_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "11.85508m -7.65922m -3.53123m",
+   "normal": "-0.72916m 0.35445m 0.58540m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "12.14660m -8.51704m -3.01218m",
+   "normal": "-0.60202m -0.06052m 0.79619m"
+  },
+  {
+   "name": "Cervical ridge",
+   "position": "12.05984m -8.30546m -3.07962m",
+   "normal": "-0.64635m 0.04346m 0.76180m"
+  },
+  {
+   "name": "Roots (widely spread)",
+   "position": "15.93255m -12.00818m -5.82712m",
+   "normal": "0.91754m 0.08822m -0.38774m"
+  }
+ ],
+ "primary_mandibular_lateral_incisor.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "3.36627m -6.65450m 0.72269m",
+   "normal": "0.22343m 0.18494m 0.95701m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "3.44938m -7.54789m 0.76588m",
+   "normal": "0.23171m 0.00730m 0.97276m"
+  },
+  {
+   "name": "Cingulum",
+   "position": "3.08161m -7.30698m -0.66439m",
+   "normal": "-0.21562m 0.58817m -0.77946m"
+  },
+  {
+   "name": "Incisal ridge",
+   "position": "2.69497m -5.52695m 0.40066m",
+   "normal": "-0.01537m 0.99860m -0.05063m"
+  },
+  {
+   "name": "Root",
+   "position": "3.20663m -9.49365m 0.36813m",
+   "normal": "0.24276m -0.25806m 0.93513m"
+  }
+ ],
+ "primary_mandibular_second_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "-17.76926m -8.67061m 14.15434m",
+   "normal": "-0.89624m 0.01034m 0.44345m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "-14.48829m -10.13114m 10.66093m",
+   "normal": "0.29886m -0.48873m -0.81965m"
+  },
+  {
+   "name": "Cervical ridge",
+   "position": "-17.76013m -9.33898m 13.76633m",
+   "normal": "-0.88648m -0.33111m 0.32330m"
+  },
+  {
+   "name": "Roots (widely spread)",
+   "position": "-17.36858m -13.75611m 14.59587m",
+   "normal": "-0.77895m 0.07830m 0.62217m"
+  }
+ ],
+ "primary_maxillary_canine.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "7.82599m 2.18997m -1.75144m",
+   "normal": "-0.07803m 0.21072m -0.97443m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "7.85914m 0.68863m -1.56643m",
+   "normal": "-0.05976m -0.31797m -0.94622m"
+  },
+  {
+   "name": "Cingulum",
+   "position": "7.99485m 1.11067m 0.74852m",
+   "normal": "0.04632m 0.05552m 0.99738m"
+  },
+  {
+   "name": "Cusp tip",
+   "position": "8.51845m 4.19353m -0.95588m",
+   "normal": "0.00366m 0.99997m 0.00705m"
+  },
+  {
+   "name": "Root",
+   "position": "7.79196m -2.60791m -1.02776m",
+   "normal": "-0.02503m -0.08623m -0.99596m"
+  }
+ ],
+ "primary_maxillary_central_incisor.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "-0.27913m 1.93974m -1.10064m",
+   "normal": "-0.15920m 0.18155m -0.97041m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "-0.25847m 0.83005m -1.22173m",
+   "normal": "-0.12224m -0.37314m -0.91969m"
+  },
+  {
+   "name": "Cingulum",
+   "position": "-0.05022m 1.22497m 0.83803m",
+   "normal": "0.13931m 0.04323m 0.98930m"
+  },
+  {
+   "name": "Incisal ridge",
+   "position": "-0.17150m 3.42711m -0.46965m",
+   "normal": "0.00855m 0.99926m -0.03738m"
+  },
+  {
+   "name": "Root",
+   "position": "0.40723m -1.35777m -0.48427m",
+   "normal": "-0.17698m -0.06510m -0.98206m"
+  }
+ ],
+ "primary_maxillary_first_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "12.63779m 1.94045m -1.27525m",
+   "normal": "-0.40208m 0.42120m -0.81297m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "12.34406m 1.08109m -1.41882m",
+   "normal": "-0.44937m -0.01452m -0.89323m"
+  },
+  {
+   "name": "Cervical ridge",
+   "position": "12.36412m 1.28924m -1.41115m",
+   "normal": "-0.42500m 0.16353m -0.89030m"
+  },
+  {
+   "name": "Roots (widely spread)",
+   "position": "13.57762m -2.86485m 4.27131m",
+   "normal": "-0.03400m 0.21183m 0.97672m"
+  }
+ ],
+ "primary_maxillary_lateral_incisor.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "4.72345m 1.83558m 0.26633m",
+   "normal": "0.73634m -0.08897m 0.67073m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "4.31366m 0.40523m 0.52976m",
+   "normal": "0.76279m -0.13408m 0.63259m"
+  },
+  {
+   "name": "Cingulum",
+   "position": "3.24690m 1.05823m -0.65127m",
+   "normal": "-0.75557m -0.02894m -0.65442m"
+  },
+  {
+   "name": "Incisal ridge",
+   "position": "3.88043m 2.87781m -0.18193m",
+   "normal": "0.00151m 1.00000m -0.00239m"
+  },
+  {
+   "name": "Root",
+   "position": "4.33521m -1.45581m 0.43187m",
+   "normal": "0.76136m -0.11774m 0.63755m"
+  }
+ ],
+ "primary_maxillary_second_molar.glb": [
+  {
+   "name": "Crown (enamel)",
+   "position": "17.24862m 1.04771m 2.74928m",
+   "normal": "-0.73663m 0.00662m -0.67626m"
+  },
+  {
+   "name": "Cervical line (CEJ)",
+   "position": "17.62933m 0.08508m 2.64951m",
+   "normal": "-0.61108m -0.32618m -0.72124m"
+  },
+  {
+   "name": "Cervical ridge",
+   "position": "17.25724m 0.72299m 2.77731m",
+   "normal": "-0.77207m -0.16410m -0.61399m"
+  },
+  {
+   "name": "Roots (widely spread)",
+   "position": "18.49834m -3.68239m 8.24647m",
+   "normal": "-0.19654m 0.02765m 0.98011m"
+  }
  ]
 }
