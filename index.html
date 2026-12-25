@@ -669,7 +669,7 @@ function setModel(mv,file,bar){
  setTimeout(()=>{
   if(token!==mv._tok)return;
   mv.setAttribute('orientation',t&&t.upper?'0deg 180deg 0deg':'0deg 0deg 0deg');
-  mv.src=file;
+  mv.setAttribute('src',file);
   clearTimeout(mv._t);mv._t=setTimeout(()=>reveal(mv),6000);
  },mv.getAttribute('src')?240:0);
 }
@@ -683,7 +683,9 @@ function setModel(mv,file,bar){
   const g=document.querySelector(`.views[data-mv="${mv.id}"]`);if(g)g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view==='side'));mv.classList.remove('topview');
  });
  mv.addEventListener('error',()=>reveal(mv));
- let pend=0;const fix=()=>{pend=0;const r=mv.getBoundingClientRect();mv.querySelectorAll('.hotspot').forEach(h=>{const x=h.getBoundingClientRect().left;h.classList.toggle('left',x>r.left+r.width*0.58)})};
+ let pend=0;const fix=()=>{pend=0;const r=mv.getBoundingClientRect();mv.querySelectorAll('.hotspot').forEach(h=>{const x=h.getBoundingClientRect().left;h.classList.toggle('left',x>r.left+r.width*0.58)});
+  const sp=[...mv.querySelectorAll('.hotspot[data-visible] span')],hit=(a,b)=>!(a.right<b.left||b.right<a.left||a.bottom<b.top||b.bottom<a.top);
+  for(let i=0;i<sp.length;i++)for(let j=0;j<i;j++)if(hit(sp[i].getBoundingClientRect(),sp[j].getBoundingClientRect())){sp[i].parentElement.classList.toggle('left');break}};
  mv.addEventListener('camera-change',()=>{if(!pend)pend=requestAnimationFrame(fix)});
  mv.addEventListener('load',()=>setTimeout(fix,900));
  setInterval(()=>{if(!pend&&mv.offsetParent)pend=requestAnimationFrame(fix)},400);
@@ -721,13 +723,14 @@ const LM={
 };
 function showLM(mv,name,btn){
  const box=$('lm'+mv.id.slice(-1));if(!box)return;
- const file=mv.getAttribute('src'),was=btn.classList.contains('on');
+ const file=mv.getAttribute('src')||mv.src.split('/').pop()||sel[mv.id.slice(-1)],was=btn.classList.contains('on');
  mv.querySelectorAll('.hotspot.on').forEach(h=>h.classList.remove('on'));
  if(was){box.innerHTML='';return}
  btn.classList.add('on');
  const txt=LM[name]?LM[name](file):'';
  box.innerHTML=`<div class="lmnote"><button class="x" aria-label="Close">×</button><h4>${esc(name)}</h4><p>${esc(txt)}</p></div>`;
  box.querySelector('.x').onclick=()=>{box.innerHTML='';btn.classList.remove('on')};
+ const r=box.getBoundingClientRect();if(r.bottom>innerHeight)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }
 function renderHotspots(mv,file){
  mv.querySelectorAll('.hotspot').forEach(h=>h.remove());
