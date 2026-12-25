@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://abdel19982018.github.io/dental-comparison-assignment/preview.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#f4f3ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 6c3-2 6-.5 9-.5S22 4 25 6c2.5 2 2.5 7 1 11-1 3-1.5 9-3.5 9s-2.5-6-4-8c-1-1.4-2-1.4-3 0-1.5 2-2 8-4 8S8.5 20 7.5 17C6 13 4.5 8 7 6z' fill='none' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -218,6 +219,7 @@ tbody tr.differs th::after{content:" ≠";font-weight:600}
 .about p,.about li{color:var(--ink2)}
 .about h3{font:500 21px Newsreader,Georgia,serif;margin:30px 0 6px}
 .about ul{padding-left:20px}
+.offl button{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:9px 16px;font:500 13px Inter,sans-serif;cursor:pointer}.offl button:disabled{opacity:.55;cursor:default}#saveMsg{color:var(--mute);font-size:13.5px;margin-left:6px}
 .editbar{background:var(--accbg);border:1px solid var(--acc);border-radius:10px;padding:14px;margin:18px 0;font-size:14px}
 .editbar input{padding:10px;border-radius:8px;border:1px solid var(--rule);font-size:16px;width:min(260px,100%);margin:8px 6px 4px 0}
 .editbar button{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
@@ -335,6 +337,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <p>It's free. Compare two teeth, see what differs, then test yourself.</p>
 <h3>How to use it</h3>
 <ul><li>Drag a model to rotate it; scroll or pinch to zoom.</li><li>Tap a dot to see the name of the structure.</li><li>The comparison table marks every feature that differs between the two teeth.</li><li>Quiz mode asks you to identify teeth from the 3D model and recall their features.</li></ul>
+<h3>Offline</h3>
+<p>After your first visit, the site and every tooth you've opened work without internet. To have all 28 teeth ready before you lose signal, save them now (about 28 MB).</p>
+<p class="offl"><button id="saveAll" type="button">Save all teeth for offline</button> <span id="saveMsg"></span></p>
 <h3>Sources</h3>
 <p>Descriptions follow the Human Dentition handouts used at the Faculty of Dentistry, BUE (Prof. Reham Magdy, Semesters 1 and 2): chronology, aspects, roots and pulp for each tooth, and the FDI, Universal and Palmer numbering systems. Always check details against your own course handouts.</p>
 <h3>Credits</h3>
@@ -1044,5 +1049,15 @@ fetch('labels.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{
 if(GOATCOUNTER){const s=document.createElement('script');s.async=true;s.dataset.goatcounter=`https://${GOATCOUNTER}.goatcounter.com/count`;s.src='https://gc.zgo.at/count.js';document.body.appendChild(s)}
 }
 </script>
+<script>(()=>{const b=document.getElementById('saveAll'),m=document.getElementById('saveMsg');if(!b)return;
+ const files=[...new Set([...document.querySelectorAll('#ddA .dd-opt')].map(o=>o.dataset.file))];
+ const done=async()=>{try{const c=await caches.open('ta-models-v1');const k=(await c.keys()).map(r=>r.url.split('/').pop());return files.filter(f=>k.includes(f)).length}catch(e){return 0}};
+ if(!('serviceWorker' in navigator)||!window.caches){b.disabled=true;m.textContent='Your browser can\'t save for offline.';return}
+ done().then(n=>{if(n>=files.length){b.disabled=true;m.textContent='All teeth saved.'}else if(n)m.textContent=n+' of '+files.length+' saved.'});
+ b.onclick=async()=>{b.disabled=true;await navigator.serviceWorker.ready;let n=0,fail=0;
+  for(const f of files){try{const r=await fetch(f);if(!r.ok)fail++;await r.arrayBuffer()}catch(e){fail++}n++;m.textContent='Saving… '+n+' of '+files.length}
+  const got=await done();if(got>=files.length)m.textContent='All teeth saved. They work offline now.';else{b.disabled=false;m.textContent=got+' of '+files.length+' saved. Check your connection and try again.'}};
+})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
