@@ -88,6 +88,7 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .show-labels .hotspot span{pointer-events:auto!important;cursor:pointer}
 .hotspot.on{background:var(--ink);box-shadow:0 0 0 1px var(--ink)}.hotspot.on span{border-color:var(--acc)}
 .lmhint{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.qbars{display:flex;flex-wrap:wrap;gap:0 10px;margin-bottom:10px}.qbars .modes{margin:0 0 10px}
 .modes{display:inline-flex;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:3px;margin:0 0 22px}
 .modes button{background:none;border:0;border-radius:999px;padding:7px 15px;font:500 13px Inter,sans-serif;color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -317,7 +318,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 </section>
 
 <section id="quiz" class="quiz" hidden>
-<div class="modes" id="quizModes" role="group" aria-label="Quiz mode"><button data-mode="quick" aria-pressed="true">Quick quiz</button><button data-mode="spot" aria-pressed="false">Spotter (timed)</button></div>
+<div class="qbars"><div class="modes" id="quizModes" role="group" aria-label="Quiz mode"><button data-mode="quick" aria-pressed="true">Quick quiz</button><button data-mode="spot" aria-pressed="false">Spotter (timed)</button></div><div class="modes" id="dentModes" role="group" aria-label="Teeth to quiz"><button data-d="perm" aria-pressed="false">Permanent</button><button data-d="primary" aria-pressed="false">Primary</button><button data-d="both" aria-pressed="true">Both</button></div></div>
 <div class="qmeta"><span>Score <b id="qScore">0/0</b></span><span class="streak" id="qStreakWrap">Streak <b id="qStreak">0</b></span><span>Best <b id="qBest">0</b></span></div>
 <div class="accbar"><i id="accbar"></i></div>
 <figure><div class="stage"><div class="loadbar" id="barQ"></div><model-viewer id="viewerQ" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="0.92" interpolation-decay="140"></model-viewer></div></figure>
@@ -874,6 +875,8 @@ paintStats();
 
 let MODE='quick';
 const SPOT_N=10,SPOT_T=30,MAIN=TEETH.filter(t=>t.quiz&&!t.file.includes('carabelli'));
+let DENT=store.get('quizDent','both');
+const inDent=t=>DENT==='both'||(DENT==='primary')===!!t.primary,qpool=()=>TEETH.filter(t=>t.quiz&&inDent(t)),dentVals=f=>Object.entries(f.val).filter(([k])=>{const x=byFile(k);return x&&inDent(x)}).map(([,v])=>v);
 const spot={n:0,pts:0,miss:[],timer:null,left:0,step:0,t:null,times:[],start:0};
 function stopTimer(){clearInterval(spot.timer);spot.timer=null}
 function spotName(t){return t.file.includes('carabelli')?'Maxillary First Molar':t.name}
@@ -890,9 +893,9 @@ function spotStation(){
  if(spot.n>=SPOT_N)return spotSummary();
  $('qSummary').innerHTML='';$('qText').hidden=false;$('qOpts').hidden=false;document.querySelector('#quiz figure').hidden=false;
  spot.n++;spot.step=1;spot.left=SPOT_T;spot.start=Date.now();
- const pool=TEETH.filter(t=>t.quiz);let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(spot.t&&t.file===spot.t.file);spot.t=t;
+ const pool=qpool();let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(spot.t&&t.file===spot.t.file);spot.t=t;
  const mv=$('viewerQ');setModel(mv,t.file,$('barQ'));spotOrient(mv);
- const ans=spotName(t),opts=shuffle([ans,...shuffle(MAIN.map(x=>x.name).filter(n=>n!==ans)).slice(0,3)]);
+ const ans=spotName(t),opts=shuffle([ans,...shuffle(MAIN.filter(inDent).map(x=>x.name).filter(n=>n!==ans)).slice(0,3)]);
  spotAsk('Station '+spot.n+': name the tooth',`Identify this tooth.`,opts,ans);
  paintTimer();
  spot.timer=setInterval(()=>{spot.left--;paintTimer();if(spot.left<=0){stopTimer();spotTimeout()}},1000);
@@ -906,7 +909,7 @@ function spotAsk(step,q,opts,ans){
 }
 function spotFollow(){
  const t=spot.t,keys=shuffle(Object.keys(QFIELDS).filter(k=>QFIELDS[k].val[t.file]));const f=QFIELDS[keys[0]],ans=f.val[t.file];
- const others=shuffle([...new Set([...Object.values(f.val),...f.extra])].filter(v=>v!==ans)).slice(0,3);
+ const others=shuffle([...new Set([...dentVals(f),...f.extra])].filter(v=>v!==ans)).slice(0,3);
  spot.step=2;spotAsk('Station '+spot.n+': one more point',f.q,shuffle([ans,...others]),ans);
 }
 function spotMark(btn){
@@ -952,12 +955,14 @@ function setMode(m){
  newQuestion();
 }
 $('quizModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+const paintDent=()=>$('dentModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===DENT));paintDent();
+$('dentModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(DENT===b.dataset.d)return;DENT=b.dataset.d;store.set('quizDent',DENT);paintDent();setMode(MODE)});
 function newQuestion(){
  if(MODE==='spot')return spotStation();
  if(quiz.n>=ROUND)return showSummary();
  $('qSummary').innerHTML='';$('qText').hidden=false;$('qOpts').hidden=false;document.querySelector('#quiz figure').hidden=false;
  quiz.n++;$('qProg').textContent=`Question ${quiz.n} of ${ROUND}`;
- const pool=TEETH.filter(t=>t.quiz);
+ const pool=qpool();
  let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(quiz.last&&t.file===quiz.last&&pool.length>1);quiz.last=t.file;
  const r=Math.random(),kind=r<.4?'name':r<.65?'feature':(shuffle(Object.keys(QFIELDS)).find(k=>QFIELDS[k].val[t.file])||'name');
  let q,answer,opts,explain;
@@ -974,7 +979,7 @@ function newQuestion(){
   explain=`The ${t.name}. Outline: ${FACTS[t.file].outline.toLowerCase()}. Cusps: ${FACTS[t.file].cusps.toLowerCase()}. Roots: ${FACTS[t.file].roots.toLowerCase()}.`;
  }else{
   const f=QFIELDS[kind];q=f.q;answer=f.val[t.file];
-  const others=shuffle([...new Set([...Object.values(f.val),...f.extra])].filter(v=>v!==answer)).slice(0,3);
+  const others=shuffle([...new Set([...dentVals(f),...f.extra])].filter(v=>v!==answer)).slice(0,3);
   opts=shuffle([answer,...others]);explain=`This is the ${t.name}. Answer: ${answer}.`;
  }
  quiz.current={answer,explain,q};quiz.tooth=t.name;
