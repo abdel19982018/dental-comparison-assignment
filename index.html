@@ -59,7 +59,8 @@ figure{margin:0}
 .stage::after{content:"";position:absolute;left:28%;right:28%;bottom:8%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.16),transparent);pointer-events:none}
 model-viewer{position:relative;z-index:1;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:transparent;transition:opacity .45s var(--ease),transform .6s var(--ease)}
 model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
-.loadbar{position:absolute;left:0;top:0;height:2px;width:0;z-index:3;background:var(--ink);transition:width .25s,opacity .5s}
+.loadnote{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:500 12.5px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2;padding:0 16px}.loadnote.on{opacity:1}
+.loadbar{position:absolute;left:0;top:0;height:3px;width:0;z-index:3;background:var(--ink);transition:width .25s,opacity .5s}
 .lbl-toggle{position:absolute;right:10px;top:10px;z-index:2;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;font:500 12px Inter,sans-serif;color:var(--ink2);cursor:pointer}
 .lbl-toggle[aria-pressed=false]{color:var(--mute)}
 .topview .hotspot,.topview [slot^=hotspot]{opacity:0!important;pointer-events:none}
@@ -71,6 +72,8 @@ model-viewer.swapping{opacity:0;transform:translateY(10px) scale(.97)}
 .summary h3{font:500 26px Newsreader,Georgia,serif;margin:0 0 4px}
 .summary ol{padding-left:20px;margin:14px 0 0}.summary li{margin:0 0 10px;color:var(--ink2)}.summary li b{color:var(--ink);font-weight:600}
 .summary .perfect{color:var(--ok)}
+.summary .you{color:var(--bad);font-size:.94em}
+.summary .retry{margin-top:8px;background:none;border:1px solid var(--ink);color:var(--ink);border-radius:999px;padding:9px 16px;font:500 13.5px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}.summary .retry:hover{background:var(--ink);color:var(--paper)}
 .sectext p{margin:0 0 10px}
 .chron,.num{border-collapse:collapse;width:100%;max-width:460px;font-size:14px}
 .chron th,.chron td,.num th,.num td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);font-weight:400}
@@ -681,6 +684,7 @@ function setModel(mv,file,bar){
  mv.classList.add('swapping');
  if(bar){bar.style.opacity=1;bar.style.width='6%'}
  const token=(mv._tok=(mv._tok||0)+1);
+ const note=mv._note;if(note){note.classList.remove('on');note.textContent='Loading tooth…';clearTimeout(mv._nt);mv._nt=setTimeout(()=>{if(token===mv._tok&&!mv._done)note.classList.add('on')},600)}mv._done=false;
  setTimeout(()=>{
   if(token!==mv._tok)return;
   mv.setAttribute('orientation',t&&t.upper?'0deg 180deg 0deg':'0deg 0deg 0deg');
@@ -690,7 +694,10 @@ function setModel(mv,file,bar){
 }
 ['viewerA','viewerB','viewerQ'].forEach(id=>{
  const mv=$(id),bar=$('bar'+id.slice(-1));
- mv.addEventListener('progress',e=>{const p=e.detail.totalProgress;bar.style.width=Math.max(6,p*100)+'%';if(p>=1)setTimeout(()=>bar.style.opacity=0,300)});
+ const note=document.createElement('div');note.className='loadnote';note.setAttribute('aria-hidden','true');mv.parentElement.appendChild(note);mv._note=note;
+ const done=()=>{mv._done=true;clearTimeout(mv._nt);note.classList.remove('on')};
+ mv.addEventListener('progress',e=>{const p=e.detail.totalProgress;bar.style.width=Math.max(6,p*100)+'%';note.textContent=`Loading tooth… ${Math.round(p*100)}%`;if(p>=1){done();setTimeout(()=>bar.style.opacity=0,300)}});
+ mv.addEventListener('load',done);mv.addEventListener('error',()=>{done();note.textContent='Couldn’t load this tooth. Check your connection.';note.classList.add('on')});
  mv.addEventListener('load',()=>{
   const f=mv.getAttribute('src'),end=(f==='mandibular_first_molar.glb'?250:70);
   mv.cameraOrbit=`${end-40}deg 90deg auto`;mv.jumpCameraToGoal();
@@ -934,7 +941,7 @@ function spotMark(btn){
  const c=quiz.current;if(c.done)return null;c.done=true;
  const ok=!!btn&&btn.dataset.v===c.answer;
  $('qOpts').querySelectorAll('button').forEach(b=>{if(b.dataset.v===c.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim');b.disabled=true});
- if(ok)spot.pts++;else spot.miss.push({q:c.q,a:c.answer,t:spotName(spot.t)});
+ if(ok)spot.pts++;else spot.miss.push({q:c.q,a:c.answer,t:spotName(spot.t),you:btn?btn.dataset.v:''});
  return ok;
 }
 function spotEnd(msg){
@@ -960,7 +967,7 @@ function spotSummary(){
  const best=store.get('molarSpotBest',0);if(pts>best)store.set('molarSpotBest',pts);
  $('qProg').textContent='Spotter complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
  const miss=spot.miss.filter(m=>m.a!=='—');
- $('qSummary').innerHTML=`<div class="summary">${TOOTH_GLYPH}<h3>${pts} out of ${max}</h3><p class="note">Average ${avg} s per station · best ever ${Math.max(pts,best)}/${max}. ${pts===max?'<span class="perfect">A perfect run.</span>':pts>=15?'Exam-ready.':'Run it again after revising the misses below.'}</p>${miss.length?`<ol>${miss.map(m=>`<li>${esc(m.q)}${/^Identify/.test(m.q)?'':` <span class="note">(${esc(m.t)})</span>`}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
+ $('qSummary').innerHTML=`<div class="summary">${TOOTH_GLYPH}<h3>${pts} out of ${max}</h3><p class="note">Average ${avg} s per station · best ever ${Math.max(pts,best)}/${max}. ${pts===max?'<span class="perfect">A perfect run.</span>':pts>=15?'Exam-ready.':'Run it again after revising the misses below.'}</p>${missList(miss)}</div>`;
  spot.n=0;spot.pts=0;spot.miss=[];spot.times=[];quiz.n=0;
  $('qNext').innerHTML='Start a new run <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';$('qNext').hidden=false;
 }
@@ -969,7 +976,7 @@ function setMode(m){
  $('quizModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  document.querySelector('#quiz .qmeta').hidden=m==='spot';document.querySelector('#quiz .accbar').hidden=m==='spot';
  const mv=$('viewerQ');if(m==='quick'){mv.setAttribute('auto-rotate','');mv._spotOrbit=null}
- quiz.n=0;quiz.rs=0;quiz.miss=[];spot.n=0;spot.pts=0;spot.miss=[];spot.times=[];
+ quiz.queue=null;quiz.n=0;quiz.rs=0;quiz.miss=[];spot.n=0;spot.pts=0;spot.miss=[];spot.times=[];
  newQuestion();
 }
 $('quizModes').querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
@@ -977,13 +984,15 @@ const paintDent=()=>$('dentModes').querySelectorAll('button').forEach(b=>b.setAt
 $('dentModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(DENT===b.dataset.d)return;DENT=b.dataset.d;store.set('quizDent',DENT);paintDent();setMode(MODE)});
 function newQuestion(){
  if(MODE==='spot')return spotStation();
- if(quiz.n>=ROUND)return showSummary();
+ const R=quiz.queue,LEN=R?R.length:ROUND;
+ if(quiz.n>=LEN)return showSummary();
  $('qSummary').innerHTML='';$('qText').hidden=false;$('qOpts').hidden=false;document.querySelector('#quiz figure').hidden=false;
- quiz.n++;$('qProg').textContent=`Question ${quiz.n} of ${ROUND}`;
+ quiz.n++;$('qProg').textContent=`${R?'Retry':'Question'} ${quiz.n} of ${LEN}`;
  const pool=qpool();
- let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(quiz.last&&t.file===quiz.last&&pool.length>1);quiz.last=t.file;
+ let t,q,answer,opts,explain;
+ if(R){const m=R[quiz.n-1];t=byFile(m.file);q=m.q;answer=m.a;opts=shuffle(m.opts);explain=m.explain;quiz.last=m.file}else{
+ do{t=pool[Math.floor(Math.random()*pool.length)]}while(quiz.last&&t.file===quiz.last&&pool.length>1);quiz.last=t.file;
  const r=Math.random(),kind=r<.4?'name':r<.65?'feature':(shuffle(Object.keys(QFIELDS)).find(k=>QFIELDS[k].val[t.file])||'name');
- let q,answer,opts,explain;
  const feat=kind==='feature'&&(()=>{for(const k of shuffle(['outline','grooves','cusps','roots'])){const v=FACTS[t.file][k];if(pool.filter(x=>FACTS[x.file][k]===v).length===1)return [k,v]}return null})();
  if(feat){
   const [k,v]=feat,lab=ROWS.find(x=>x[0]===k)[1];
@@ -1000,7 +1009,8 @@ function newQuestion(){
   const others=shuffle([...new Set([...dentVals(f),...f.extra])].filter(v=>v!==answer)).slice(0,3);
   opts=shuffle([answer,...others]);explain=`This is the ${t.name}. Answer: ${answer}.`;
  }
- quiz.current={answer,explain,q};quiz.tooth=t.name;
+ }
+ quiz.current={answer,explain,q,opts,file:t.file};quiz.tooth=t.name;
  setModel($('viewerQ'),t.file,$('barQ'));
  const qt=$('qText');qt.textContent=q;qt.style.animation='none';void qt.offsetWidth;qt.style.animation='';
  $('qExplain').innerHTML='';$('qNext').hidden=true;
@@ -1012,7 +1022,7 @@ function answerQ(btn){
  const c=quiz.current;if(c.done)return;c.done=true;
  const ok=btn.dataset.v===c.answer;
  quiz.total++;
- quiz.rs+=ok?1:0;if(!ok)quiz.miss.push({q:c.q,a:c.answer,t:quiz.tooth});
+ quiz.rs+=ok?1:0;if(!ok)quiz.miss.push({q:c.q,a:c.answer,t:quiz.tooth,you:btn.dataset.v,opts:c.opts,file:c.file,explain:c.explain});
  if(ok){quiz.score++;quiz.streak++;if(quiz.streak>quiz.best){quiz.best=quiz.streak;store.set('molarBest',quiz.best)}}else quiz.streak=0;
  $('qOpts').querySelectorAll('button').forEach(b=>{if(b.dataset.v===c.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim');b.disabled=true});
  const ms=ok&&[3,5,10,15,20].includes(quiz.streak)?` <span class="milestone">${quiz.streak} in a row.</span>`:'';
@@ -1020,11 +1030,13 @@ function answerQ(btn){
  paintStats();
  $('qNext').hidden=false;$('qNext').focus({preventScroll:true});
 }
+const missList=ms=>ms.length?`<ol>${ms.map(m=>`<li>${esc(m.q)}${m.t&&!/^(Which (tooth|molar)|Identify)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br>${m.you?`<span class="you">You said ${esc(m.you)}</span>`:'<span class="you">No answer</span>'}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:'';
 function showSummary(){
- const n=ROUND,r=quiz.rs;gc('quiz-round-complete');
+ const wasRetry=!!quiz.queue,n=wasRetry?quiz.queue.length:ROUND,r=quiz.rs;gc(wasRetry?'quiz-retry-complete':'quiz-round-complete');
  $('qProg').textContent='Round complete';$('qText').hidden=true;$('qOpts').hidden=true;$('qExplain').innerHTML='';document.querySelector('#quiz figure').hidden=true;
- $('qSummary').innerHTML=`<div class="summary">${TOOTH_GLYPH}<h3>${r} out of ${n}</h3><p class="note">${r===n?'<span class="perfect">A perfect round.</span>':r>=7?'Solid. Review the ones you missed below.':'Worth another round. Here is what to revise.'}</p>${quiz.miss.length?`<ol>${quiz.miss.map(m=>`<li>${esc(m.q)}${m.t&&!/Which (tooth|molar)/.test(m.q)?` <span class="note">(${esc(m.t)})</span>`:''}<br><b>${esc(m.a)}</b></li>`).join('')}</ol>`:''}</div>`;
- quiz.n=0;quiz.rs=0;quiz.miss=[];
+ $('qSummary').innerHTML=`<div class="summary">${TOOTH_GLYPH}<h3>${r} out of ${n}</h3><p class="note">${wasRetry?(r===n?'<span class="perfect">All fixed.</span>':'Still a few to revise.'):r===n?'<span class="perfect">A perfect round.</span>':r>=7?'Solid. Review the ones you missed below.':'Worth another round. Here is what to revise.'}</p>${missList(quiz.miss)}${quiz.miss.length?`<button class="retry" type="button" id="qRetry">Retry ${quiz.miss.length===1?'the one':'the '+quiz.miss.length} I missed</button>`:''}</div>`;
+ const missed=quiz.miss;quiz.queue=null;quiz.n=0;quiz.rs=0;quiz.miss=[];
+ if($('qRetry'))$('qRetry').onclick=()=>{quiz.queue=shuffle(missed);quiz.n=0;quiz.rs=0;quiz.miss=[];$('qNext').innerHTML='Next question <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';newQuestion();$('quiz').scrollIntoView({behavior:'smooth',block:'start'})};
  $('qNext').innerHTML='Start a new round <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';$('qNext').hidden=false;
 }
 $('qNext').onclick=()=>{if($('qText').hidden){$('qNext').innerHTML='Next question <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}newQuestion()};
