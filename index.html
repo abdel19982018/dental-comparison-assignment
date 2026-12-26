@@ -902,9 +902,9 @@ function drawProf(p){
  <text class="pt" x="${G[0]-9}" y="${G[1]+4}" text-anchor="end">Glabella</text><text class="pt" x="${Sn[0]-12}" y="${Sn[1]+2}" text-anchor="end">Subnasale</text><text class="pt" x="${Pg[0]-10}" y="${Pg[1]+4}" text-anchor="end">Chin</text>`;
 }
 function setProf(c){
- const to=PROF[c],from=JSON.parse(JSON.stringify(profCur)),t0=performance.now();cancelAnimationFrame(profRaf);
+ const to=PROF[c],from=JSON.parse(JSON.stringify(profCur));let t0=null;cancelAnimationFrame(profRaf);
  $('profLab').textContent=to.lab;
- const step=now=>{let k=Math.min(1,(now-t0)/800);k=1-Math.pow(1-k,3);
+ const step=now=>{if(t0===null)t0=now;let k=Math.max(0,Math.min(1,(now-t0)/800));k=1-Math.pow(1-k,3);
   ['ul','ll','lf','pg','me'].forEach(key=>profCur[key]=[from[key][0]+(to[key][0]-from[key][0])*k,from[key][1]+(to[key][1]-from[key][1])*k].map(v=>+v.toFixed(1)));
   drawProf(profCur);if(k<1)profRaf=requestAnimationFrame(step)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(profCur,JSON.parse(JSON.stringify(to)));drawProf(profCur)}else profRaf=requestAnimationFrame(step);
